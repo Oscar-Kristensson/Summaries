@@ -83,6 +83,7 @@ export function Cover(
     const titleContainer = h("div", { class: "title-container" }, [
         h("div", { class: "pretitle" }, ["Sammanfattning av"]),
         titleElement,
+        h("div", { class: "bar"}, []),
         BookInfoContainer(bookIndex.authors, bookIndex.difficulty, bookIndex.language)
 
     ])

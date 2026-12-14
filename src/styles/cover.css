@@ -21,7 +21,24 @@
     height: auto;
     max-height: 100px;
     overflow: visible;
-    border-bottom: solid var(--accent-color1) 4px;
+}
+
+@keyframes increase-width {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: min(90vw, 800px);
+    }
+}
+
+.document > .cover .bar {
+    height: 4px;
+    background-color: var(--accent-color1);
+    animation: increase-width 1.5s ease-out 0.5s backwards;
+    margin-bottom: 8px;
+
 }
 
 .document > .cover .title text {
@@ -108,5 +125,5 @@ body:not(.loading) .document > .cover .title.ready text {
         opacity: 1;
         filter: none;
     }
-    
+
 }
