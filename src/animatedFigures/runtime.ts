@@ -31,7 +31,8 @@ export interface FigureModule {
 export interface FigureDef {
     svg:       () => Promise<string>;
     css?:      () => Promise<string>       | undefined;
-    script?:   () => Promise<FigureModule> | undefined;
+    script?: () => Promise<FigureModule> | undefined;
+    styles?: Array<string>;
     aspectRatio?: string;
 }
 

@@ -1,4 +1,4 @@
-import { getFigureDefinition, type Cleanup, type FigureContext } from "./runtime";
+import { getFigureDefinition, type Cleanup, type FigureContext, type FigureDef } from "./runtime";
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -65,7 +65,7 @@ class FigureHost extends HTMLElement {
         this.abort = abort;
         const stale = () => runId !== this.runId || abort.signal.aborted;
 
-        const def = getFigureDefinition(this.figureName);
+        const def: FigureDef | undefined = getFigureDefinition(this.figureName);
         if (!def) {
             this.showError(`Unknown figure "${this.figureName}".`);
             return;

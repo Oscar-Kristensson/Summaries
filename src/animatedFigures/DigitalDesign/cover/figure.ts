@@ -1,4 +1,5 @@
 import type { FigureSetup } from '../../runtime';
+import { drawStroke } from '../../lib/animations';
 
 // Bit order: g f e d c b a
 const SEGMENT_MAP: Record<string, number> = {
@@ -17,7 +18,7 @@ const SEGMENT_MAP: Record<string, number> = {
 };
 
 const SEGMENTS = ['a', 'b', 'c', 'd', 'e', 'f', 'g'] as const;
-const DUNIT_ANIM_STAGGER: number = 300; // ms
+const DUNIT_ANIM_STAGGER: number = 150; // ms
 
 function renderDigit(svgElement: SVGGElement, char: string): void {
   const mask = SEGMENT_MAP[char] ?? 0;
@@ -35,11 +36,24 @@ function renderDigit(svgElement: SVGGElement, char: string): void {
 const setup: FigureSetup = ({ svg }) => {
     const segment7_displays = svg.querySelectorAll(".segment_display")
 
-    const duints = svg.querySelectorAll(".dunit")
+
+    const ics = svg.querySelectorAll(".ic");
+    ics.forEach((ic, index) => {
+        if (ic instanceof SVGUseElement) {
+            ic.style.animationDelay = `${DUNIT_ANIM_STAGGER * (index)}ms`
+        }
+    })
+
+    const duints = svg.querySelectorAll(".dunit");
     duints.forEach((dunit, index) => {
         if (dunit instanceof SVGGElement) {
-            dunit.style.animationDelay = `${DUNIT_ANIM_STAGGER * (duints.length - index)}ms`
+            dunit.style.animationDelay = `${DUNIT_ANIM_STAGGER * (index + ics.length)}ms`
         }
+    })
+
+    const pcd_traces = svg.querySelectorAll(".pcb-trace ");
+    pcd_traces.forEach((trace, index) => {
+        drawStroke(trace, index * DUNIT_ANIM_STAGGER, 350)
     })
 
 
@@ -66,7 +80,11 @@ const setup: FigureSetup = ({ svg }) => {
 
     }
 
-    setInterval(render7SegDisplays, 1000);
+
+    setTimeout(() => {
+        setInterval(render7SegDisplays, 1000);
+    }, 0 + DUNIT_ANIM_STAGGER * (ics.length + duints.length))
+
 
 
 

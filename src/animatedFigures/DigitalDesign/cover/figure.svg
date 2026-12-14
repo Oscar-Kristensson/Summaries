@@ -10,6 +10,18 @@
    <stop stop-color="#00fd00" offset=".49946"/>
    <stop stop-color="#00fd00" stop-opacity=".74587" offset="1"/>
   </linearGradient>
+  <style><![CDATA[
+
+.pcb-trace {
+  fill:none;
+  paint-order:markers fill stroke;
+  stroke:#bfa026;
+  stroke-dasharray:none;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width:0.12;
+}
+]]></style>
  </defs>
  <g transform="translate(-84.77 -34.4)">
   <g transform="translate(6.4951 -3.75)" stroke-linecap="round" stroke-linejoin="round">
@@ -237,25 +249,74 @@
     </g>
    </g>
   </g>
-  <g id="g53">
+  <use class="ic" transform="translate(88.368 32.296)" xlink:href="#g53"/>
+  <use class="ic" transform="translate(93.499 29.334)" xlink:href="#g53"/>
+  <use class="ic" transform="translate(96.963 27.334)" xlink:href="#g53"/>
+  <use class="ic" transform="translate(76.013 39.252)" xlink:href="#g53"/>
+  <use class="ic" transform="translate(79.477 37.252)" xlink:href="#g53"/>
+  <use class="ic" transform="translate(84.77 34.4)" xlink:href="#g53"/>
+  <path class="pcb-trace pcb-trace" d="m127.16 41.205 4.993 2.8827-8.3189 4.8029"/>
+  <path class="pcb-trace" d="m126.58 41.538 4.56 2.6327-7.7416 4.4696"/>
+  <path class="pcb-trace" d="m126 41.871 4.1269 2.3827-7.2151 4.1656"/>
+  <path class="pcb-trace pcb-trace" d="m125.42 42.205 3.6939 2.1327-6.6738 3.8531"/>
+  <path class="pcb-trace pcb-trace" d="m123.69 43.205 3.2609 1.8827-4.8548 2.8029"/>
+  <path class="pcb-trace pcb-trace" d="m123.11 43.538 2.8279 1.6327-4.2774 2.4696"/>
+  <path class="pcb-trace pcb-trace" d="m122.54 43.871 2.3949 1.3827-3.7001 2.1363"/>
+  <path class="pcb-trace pcb-trace" d="m121.96 44.205 1.9619 1.1327-3.1227 1.8029"/>
+  <path class="pcb-trace pcb-trace" d="m116.83 47.167 0.22983 0.13269-1.0226 0.59039 0.86602 0.5"/>
+  <path class="pcb-trace pcb-trace" d="m117.41 46.834 0.44633 0.25769-1.1669 0.67372 1.0825 0.625"/>
+  <path class="pcb-trace pcb-trace" d="m117.98 46.5 0.66284 0.38269-0.57736 0.33333 0.25981 0.15"/>
+  <path class="pcb-trace pcb-trace" d="m118.56 46.167 0.87934 0.50769-0.57735 0.33333 0.0892 0.0515"/>
+  <path class="pcb-trace pcb-trace" d="m114.96 48.271 0.2064 0.11916 0.43301-0.25 0.86602 0.5"/>
+  <path class="pcb-trace pcb-trace" d="m114.39 48.604 0.4229 0.24416 0.57735-0.33333 0.52662 0.30404"/>
+  <path class="pcb-trace pcb-trace" d="m113.81 48.938 0.6394 0.36916 0.7217-0.41666 0.43301 0.25"/>
+  <path class="pcb-trace pcb-trace" d="m113.23 49.271 0.2064 0.11916 0.64951 0.375 0.86603-0.5 0.57761 0.33348"/>
+  <path class="pcb-trace pcb-trace" d="m109.7 51.139 2.1154 1.2213 3.3322-1.9239"/>
+  <path class="pcb-trace" d="m109.2 51.519 2.6134 1.5088 3.9096-2.2572"/>
+  <path class="pcb-trace" d="m108.52 51.789 3.299 1.9047 4.487-2.5905"/>
+  <path class="pcb-trace pcb-trace" d="m107.94 52.123 3.8763 2.238 5.0643-2.9239"/>
+  <path class="pcb-trace pcb-trace" d="m106.21 53.123 4.4536 2.5713 6.7964-3.9239"/>
+  <path class="pcb-trace pcb-trace" d="m105.63 53.456 5.031 2.9046 7.3737-4.2572"/>
+  <path class="pcb-trace pcb-trace" d="m105.05 53.789 5.6084 3.238 7.951-4.5905"/>
+  <path class="pcb-trace pcb-trace" d="m104.58 54.185 6.1857 3.5713 8.4202-4.9864"/>
+  <g transform="translate(7.0682 2.8063)">
+   <g transform="translate(.25981 .037499)" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".075">
+    <path d="m112.4 49.969v-0.7l-4.8097-2.7769v0.7z" fill="#515151" style="paint-order:markers fill stroke"/>
+    <path d="m112.4 49.969 5.0161-2.8961v-0.7l-5.0161 2.8961z" fill="#303030" style="paint-order:markers fill stroke"/>
+    <path d="m117.41 46.373-4.8097-2.7769-5.0161 2.8961 4.8098 2.7769z" fill="#6f6f6f" style="paint-order:markers fill stroke"/>
+   </g>
+   <g id="g150" transform="translate(.57736 .33333)">
+    <g id="g51-5" transform="translate(.2165 -.125)">
+     <path d="m113 48.82 0.0971 0.05607v0.46924l-0.0971-0.05607z" fill="#6f6f6f" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".05" style="paint-order:markers fill stroke"/>
+     <path d="m113.1 48.877 0.2165-0.125v0.46924l-0.2165 0.125z" fill="#6f6f6f" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".05" style="paint-order:markers fill stroke"/>
+     <path d="m113 48.82 0.0971 0.05607 0.21651-0.125-0.0971-0.05607z" fill="#6f6f6f" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".05" style="paint-order:markers fill stroke"/>
+    </g>
+    <use transform="translate(.57735 -.33333)" xlink:href="#g51-5"/>
+    <use transform="translate(1.1547 -.66667)" xlink:href="#g51-5"/>
+    <use transform="translate(1.7321 -1)" xlink:href="#g51-5"/>
+    <use transform="translate(2.3094 -1.3333)" xlink:href="#g51-5"/>
+    <use transform="translate(2.8868 -1.6667)" xlink:href="#g51-5"/>
+    <use transform="translate(3.4641 -2)" xlink:href="#g51-5"/>
+    <use transform="translate(-.57735 .33333)" xlink:href="#g51-5"/>
+   </g>
+   <use transform="matrix(-1 0 0 1 225.55 .13898)" xlink:href="#g150"/>
+  </g>
+ </g>
+ <g display="none">
+  <g id="g53" transform="translate(-84.77 -34.4)" display="inline">
    <g transform="translate(.25981 .037499)">
     <path d="m112.4 49.303v-0.7l-1.2124-0.7v0.7z" fill="#515151" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".075" style="paint-order:markers fill stroke"/>
     <path d="m112.4 49.303 2.4249-1.4v-0.7l-2.4249 1.4z" fill="#303030" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".075" style="paint-order:markers fill stroke"/>
     <path d="m114.82 47.203-1.2124-0.7-2.4249 1.4 1.2124 0.7z" fill="#6f6f6f" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".075" style="paint-order:markers fill stroke"/>
    </g>
-   <g id="g51" transform="translate(.10825 -.062502)">
+   <g id="g51" transform="translate(.021249 -.012274)">
     <path d="m113 48.82 0.0971 0.05607v0.46924l-0.0971-0.05607z" fill="#6f6f6f" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".05" style="paint-order:markers fill stroke"/>
     <path d="m113.1 48.877 0.2165-0.125v0.46924l-0.2165 0.125z" fill="#6f6f6f" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".05" style="paint-order:markers fill stroke"/>
     <path d="m113 48.82 0.0971 0.05607 0.21651-0.125-0.0971-0.05607z" fill="#6f6f6f" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".05" style="paint-order:markers fill stroke"/>
    </g>
-   <use transform="translate(.54127 -.3125)" xlink:href="#g51"/>
-   <use transform="translate(.97428 -.5625)" xlink:href="#g51"/>
-   <use transform="translate(1.4073 -.8125)" xlink:href="#g51"/>
+   <use transform="translate(.57735 -.33333)" xlink:href="#g51"/>
+   <use transform="translate(1.1547 -.66667)" xlink:href="#g51"/>
+   <use transform="translate(1.7321 -1)" xlink:href="#g51"/>
   </g>
-  <use transform="translate(3.5972 -2.1039)" xlink:href="#g53"/>
-  <use transform="translate(8.7285 -5.0664)" xlink:href="#g53"/>
-  <use transform="translate(12.193 -7.0664)" xlink:href="#g53"/>
-  <use transform="translate(-8.7574 4.8518)" xlink:href="#g53"/>
-  <use transform="translate(-5.2933 2.8518)" xlink:href="#g53"/>
  </g>
 </svg>

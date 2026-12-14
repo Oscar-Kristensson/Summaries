@@ -28,17 +28,17 @@
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
      showgrid="true"
-     showguides="false"
+     showguides="true"
      inkscape:lockguides="false"
-     inkscape:zoom="8.0000001"
-     inkscape:cx="117.8125"
-     inkscape:cy="57.0625"
+     inkscape:zoom="8"
+     inkscape:cx="97.0625"
+     inkscape:cy="58.6875"
      inkscape:window-width="2560"
      inkscape:window-height="1369"
      inkscape:window-x="-8"
      inkscape:window-y="-8"
      inkscape:window-maximized="1"
-     inkscape:current-layer="layer1">
+     inkscape:current-layer="g129">
     <inkscape:grid
        type="axonomgrid"
        id="grid2"
@@ -50,7 +50,7 @@
        empcolor="#0099e5"
        empopacity="0.30196078"
        color="#0099e5"
-       opacity="0.14901961"
+       opacity="0.14902"
        empspacing="5"
        dotted="false"
        gridanglex="30"
@@ -68,7 +68,7 @@
        id="guide10"
        inkscape:locked="false" />
     <sodipodi:guide
-       position="34.234788,17.701639"
+       position="34.417336,14.829802"
        orientation="0.49999945,-0.86602572"
        id="guide45"
        inkscape:locked="false"
@@ -85,12 +85,12 @@
        empcolor="#737373"
        empopacity="0.30196078"
        color="#737373"
-       opacity="0.14901961"
+       opacity="0.14902"
        empspacing="5"
        dotted="false"
        gridanglex="30"
        gridanglez="30"
-       enabled="false"
+       enabled="true"
        visible="true" />
     <sodipodi:guide
        position="39.059297,32.209847"
@@ -99,6 +99,18 @@
        inkscape:locked="false"
        inkscape:label=""
        inkscape:color="rgb(0,134,229)" />
+    <sodipodi:guide
+       position="19.703231,13.47725"
+       orientation="0.50000004,0.86602538"
+       id="guide2"
+       inkscape:locked="false"
+       inkscape:label=""
+       inkscape:color="rgb(0,134,229)" />
+    <sodipodi:guide
+       position="42.702057,24.312996"
+       orientation="1,0"
+       id="guide52"
+       inkscape:locked="false" />
   </sodipodi:namedview>
   <defs
      id="defs1">
@@ -154,6 +166,19 @@
        x2="65.867928"
        y2="-20.225788"
        gradientTransform="matrix(1,0,0,-1,78.27533,38.149999)" />
+    <style
+       id="style58"><![CDATA[
+
+.pcb-trace {
+  fill:none;
+  paint-order:markers fill stroke;
+  stroke:#bfa026;
+  stroke-dasharray:none;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width:0.12;
+}
+]]></style>
   </defs>
   <g
      inkscape:label="Layer 1"
@@ -163,7 +188,8 @@
     <g
        id="g18"
        transform="translate(6.4951498,-3.750001)"
-       inkscape:label="g18">
+       inkscape:label="g18"
+       sodipodi:insensitive="true">
       <path
          style="fill:#fd0000;fill-opacity:1;stroke:#000000;stroke-width:0.1;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:markers stroke fill"
          d="m 65.384914,21.360576 -0.0019,2.68784"
@@ -198,12 +224,12 @@
          sodipodi:nodetypes="cscccsc" />
       <path
          style="fill:#1f2e51;fill-opacity:1;stroke:#000000;stroke-width:0.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:markers fill stroke"
-         d="m 96.561866,69.786523 0,-0.536523 35.507044,-20.500002 0,0.536523 z"
+         d="M 96.561866,69.786523 V 69.25 L 132.06891,48.749998 v 0.536523 z"
          id="path20"
          sodipodi:nodetypes="ccccc" />
       <path
          style="fill:#273c67;fill-opacity:1;stroke:#000000;stroke-width:0.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:markers fill stroke"
-         d="m 96.561866,69.786523 0,-0.536523 -18.186535,-10.5 -2e-6,0.536523 z"
+         d="M 96.561866,69.786523 V 69.25 l -18.186535,-10.5 -2e-6,0.536523 z"
          id="path21"
          sodipodi:nodetypes="ccccc" />
       <path
@@ -1245,9 +1271,287 @@
         </g>
       </g>
     </g>
+    <use
+       x="0"
+       y="0"
+       xlink:href="#g53"
+       id="use61"
+       transform="translate(88.367707,32.296086)"
+       class="ic" />
+    <use
+       x="0"
+       y="0"
+       xlink:href="#g53"
+       id="use123"
+       transform="translate(93.498965,29.333553)"
+       class="ic" />
+    <use
+       x="0"
+       y="0"
+       xlink:href="#g53"
+       id="use124"
+       transform="translate(96.963064,27.333554)"
+       class="ic" />
+    <use
+       x="0"
+       y="0"
+       xlink:href="#g53"
+       id="use125"
+       transform="translate(76.013119,39.251763)"
+       class="ic" />
+    <use
+       x="0"
+       y="0"
+       xlink:href="#g53"
+       id="use126"
+       transform="translate(79.477217,37.251764)"
+       class="ic" />
+    <use
+       x="0"
+       y="0"
+       xlink:href="#g53"
+       id="use2"
+       transform="translate(84.770478,34.4)"
+       class="ic" />
+    <g
+       id="g129"
+       inkscape:label="Traces">
+      <path
+         d="m 127.15571,41.204535 4.99296,2.88269 -8.3189,4.802921"
+         id="path51"
+         sodipodi:nodetypes="ccc"
+         class="pcb-trace pcb-trace" />
+      <path
+         d="m 126.57836,41.537868 4.55995,2.632691 -7.74155,4.469587"
+         id="path52"
+         sodipodi:nodetypes="ccc"
+         class="pcb-trace" />
+      <path
+         d="m 126.001,41.871201 4.12693,2.38269 -7.21511,4.165647"
+         id="path53"
+         sodipodi:nodetypes="ccc"
+         class="pcb-trace" />
+      <path
+         d="m 125.42365,42.204534 3.69391,2.13269 -6.67383,3.853147"
+         id="path54"
+         sodipodi:nodetypes="ccc"
+         class="pcb-trace pcb-trace" />
+      <path
+         d="m 123.69161,43.204534 3.26091,1.882689 -4.85479,2.802922"
+         id="path55"
+         sodipodi:nodetypes="ccc"
+         class="pcb-trace pcb-trace" />
+      <path
+         d="m 123.11426,43.537867 2.8279,1.63269 -4.27744,2.469588"
+         id="path56"
+         sodipodi:nodetypes="ccc"
+         class="pcb-trace pcb-trace" />
+      <path
+         d="m 122.53691,43.8712 2.39488,1.382689 -3.70008,2.136256"
+         id="path57"
+         sodipodi:nodetypes="ccc"
+         class="pcb-trace pcb-trace" />
+      <path
+         d="m 121.95956,44.204533 1.96186,1.132689 -3.12272,1.802923"
+         id="path58"
+         sodipodi:nodetypes="ccc"
+         class="pcb-trace pcb-trace" />
+      <path
+         d="m 116.8283,47.167066 0.22983,0.132692 -1.02258,0.590388 0.86602,0.5"
+         id="path151"
+         sodipodi:nodetypes="cccc"
+         class="pcb-trace pcb-trace" />
+      <path
+         d="m 117.40565,46.833733 0.44633,0.257693 -1.16692,0.67372 1.08253,0.625"
+         id="path152"
+         sodipodi:nodetypes="cccc"
+         class="pcb-trace pcb-trace" />
+      <path
+         d="m 117.983,46.5004 0.66284,0.382692 -0.57736,0.333334 0.25981,0.150003"
+         id="path153"
+         sodipodi:nodetypes="cc"
+         class="pcb-trace pcb-trace" />
+      <path
+         d="m 118.56035,46.167067 0.87934,0.507691 -0.57735,0.333333 0.0892,0.0515"
+         id="path154"
+         sodipodi:nodetypes="ccc"
+         class="pcb-trace pcb-trace" />
+      <path
+         d="m 114.96312,48.270981 0.2064,0.119165 0.43301,-0.25 0.86602,0.5"
+         id="path155"
+         sodipodi:nodetypes="cccc"
+         class="pcb-trace pcb-trace" />
+      <path
+         d="m 114.38577,48.604314 0.4229,0.244164 0.57735,-0.333334 0.52662,0.304042"
+         id="path156"
+         sodipodi:nodetypes="cccc"
+         class="pcb-trace pcb-trace" />
+      <path
+         d="m 113.80842,48.937647 0.6394,0.369164 0.7217,-0.416665 0.43301,0.25"
+         id="path157"
+         sodipodi:nodetypes="cccc"
+         class="pcb-trace pcb-trace" />
+      <path
+         d="m 113.23107,49.27098 0.2064,0.119165 0.64951,0.374998 0.86603,-0.5 0.57761,0.333482"
+         id="path158"
+         sodipodi:nodetypes="cccc"
+         class="pcb-trace pcb-trace" />
+      <path
+         d="m 109.69873,51.139414 2.11538,1.221317 3.33225,-1.923871"
+         id="path90"
+         sodipodi:nodetypes="ccc"
+         class="pcb-trace pcb-trace" />
+      <path
+         d="m 109.20076,51.518579 2.61335,1.508818 3.9096,-2.257204"
+         id="path91"
+         sodipodi:nodetypes="ccc"
+         class="pcb-trace" />
+      <path
+         d="m 108.51515,51.789411 3.29896,1.904653 4.48695,-2.590538"
+         id="path92"
+         sodipodi:nodetypes="ccc"
+         class="pcb-trace" />
+      <path
+         d="m 107.9378,52.122744 3.87631,2.237988 5.0643,-2.923873"
+         id="path93"
+         sodipodi:nodetypes="ccc"
+         class="pcb-trace pcb-trace" />
+      <path
+         d="m 106.20576,53.122744 4.45365,2.571317 6.79635,-3.923869"
+         id="path122"
+         sodipodi:nodetypes="ccc"
+         class="pcb-trace pcb-trace" />
+      <path
+         d="m 105.62841,53.456077 5.031,2.90465 7.3737,-4.257202"
+         id="path123"
+         sodipodi:nodetypes="ccc"
+         class="pcb-trace pcb-trace" />
+      <path
+         d="m 105.05106,53.78941 5.60835,3.237984 7.95105,-4.590536"
+         id="path124"
+         sodipodi:nodetypes="ccc"
+         class="pcb-trace pcb-trace" />
+      <path
+         d="m 104.58196,54.185243 6.1857,3.571318 8.42015,-4.98637"
+         id="path125"
+         sodipodi:nodetypes="ccc"
+         class="pcb-trace pcb-trace" />
+    </g>
+    <g
+       id="g96"
+       inkscape:label="ControlIC"
+       transform="translate(7.0682135,2.806292)"
+       style="display:inline">
+      <g
+         id="g87"
+         transform="translate(0.25980753,0.03749931)">
+        <path
+           style="fill:#515151;fill-opacity:1;stroke:#000000;stroke-width:0.075;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;paint-order:markers fill stroke"
+           d="m 112.39825,49.969317 v -0.7 l -4.80974,-2.776901 v 0.7 z"
+           id="path59"
+           sodipodi:nodetypes="ccccc" />
+        <path
+           style="fill:#303030;fill-opacity:1;stroke:#000000;stroke-width:0.075;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;paint-order:markers fill stroke"
+           d="m 112.39825,49.969317 5.01613,-2.896065 v -0.7 l -5.01613,2.896065 z"
+           id="path82"
+           sodipodi:nodetypes="ccccc" />
+        <path
+           style="fill:#6f6f6f;fill-opacity:1;stroke:#000000;stroke-width:0.075;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;paint-order:markers fill stroke"
+           d="m 117.41438,46.373256 -4.80974,-2.776901 -5.01614,2.896061 4.80975,2.776901 z"
+           id="path87"
+           sodipodi:nodetypes="ccccc" />
+      </g>
+      <g
+         id="g150"
+         transform="translate(0.57735615,0.33333271)">
+        <g
+           id="g51-5"
+           transform="translate(0.21650385,-0.12500271)"
+           style="display:inline">
+          <path
+             style="fill:#6f6f6f;fill-opacity:1;stroke:#000000;stroke-width:0.05;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;paint-order:markers fill stroke"
+             d="m 113.00446,48.820443 0.0971,0.05607 v 0.469243 l -0.0971,-0.05607 z"
+             id="path48-1"
+             sodipodi:nodetypes="ccccc" />
+          <path
+             style="fill:#6f6f6f;fill-opacity:1;stroke:#000000;stroke-width:0.05;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;paint-order:markers fill stroke"
+             d="m 113.10157,48.876511 0.2165,-0.125 v 0.469244 l -0.2165,0.125001 z"
+             id="path49-7"
+             sodipodi:nodetypes="ccccc" />
+          <path
+             style="fill:#6f6f6f;fill-opacity:1;stroke:#000000;stroke-width:0.05;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;paint-order:markers fill stroke"
+             d="m 113.00446,48.820443 0.0971,0.05607 0.21651,-0.125002 -0.0971,-0.05607 z"
+             id="path50-1"
+             sodipodi:nodetypes="ccccc" />
+        </g>
+        <use
+           x="0"
+           y="0"
+           xlink:href="#g51-5"
+           id="use52-1"
+           transform="translate(0.57735067,-0.33333308)"
+           style="display:inline" />
+        <use
+           x="0"
+           y="0"
+           xlink:href="#g51-5"
+           id="use53-5"
+           transform="translate(1.1547013,-0.66666614)"
+           style="display:inline" />
+        <use
+           x="0"
+           y="0"
+           xlink:href="#g51-5"
+           id="use148"
+           transform="translate(1.732052,-0.99999924)"
+           style="display:inline" />
+        <use
+           x="0"
+           y="0"
+           xlink:href="#g51-5"
+           id="use149"
+           transform="translate(2.3094027,-1.3333323)"
+           style="display:inline" />
+        <use
+           x="0"
+           y="0"
+           xlink:href="#g51-5"
+           id="use150"
+           transform="translate(2.8867534,-1.6666654)"
+           style="display:inline" />
+        <use
+           x="0"
+           y="0"
+           xlink:href="#g51-5"
+           id="use59-2"
+           transform="translate(3.4641041,-1.9999985)"
+           style="display:inline" />
+        <use
+           x="0"
+           y="0"
+           xlink:href="#g51-5"
+           id="use127"
+           transform="translate(-0.57735063,0.33333306)"
+           style="display:inline" />
+      </g>
+      <use
+         x="0"
+         y="0"
+         xlink:href="#g150"
+         id="use151"
+         transform="matrix(-1,0,0,1,225.54593,0.13897994)" />
+    </g>
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     id="layer2"
+     inkscape:label="lib"
+     style="display:none">
     <g
        id="g53"
-       inkscape:label="IC">
+       inkscape:label="IC"
+       transform="translate(-84.770479,-34.400001)"
+       style="display:inline">
       <g
          id="g48"
          transform="translate(0.25980753,0.03749931)">
@@ -1267,7 +1571,7 @@
       </g>
       <g
          id="g51"
-         transform="translate(0.10825,-0.062502)">
+         transform="translate(0.02124907,-0.01227432)">
         <path
            style="fill:#6f6f6f;fill-opacity:1;stroke:#000000;stroke-width:0.05;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;paint-order:markers fill stroke"
            d="m 113.00446,48.820443 0.0971,0.05607 v 0.469243 l -0.0971,-0.05607 z"
@@ -1289,49 +1593,19 @@
          y="0"
          xlink:href="#g51"
          id="use52"
-         transform="translate(0.54127077,-0.31249725)" />
+         transform="translate(0.57735067,-0.33333308)" />
       <use
          x="0"
          y="0"
          xlink:href="#g51"
          id="use53"
-         transform="translate(0.97428253,-0.56249768)" />
+         transform="translate(1.1547013,-0.66666617)" />
       <use
          x="0"
          y="0"
          xlink:href="#g51"
          id="use59"
-         transform="translate(1.4072952,-0.81249767)" />
+         transform="translate(1.732052,-0.99999925)" />
     </g>
-    <use
-       x="0"
-       y="0"
-       xlink:href="#g53"
-       id="use61"
-       transform="translate(3.5972292,-2.1039142)" />
-    <use
-       x="0"
-       y="0"
-       xlink:href="#g53"
-       id="use123"
-       transform="translate(8.7284873,-5.0664474)" />
-    <use
-       x="0"
-       y="0"
-       xlink:href="#g53"
-       id="use124"
-       transform="translate(12.192586,-7.066446)" />
-    <use
-       x="0"
-       y="0"
-       xlink:href="#g53"
-       id="use125"
-       transform="translate(-8.7573592,4.8517627)" />
-    <use
-       x="0"
-       y="0"
-       xlink:href="#g53"
-       id="use126"
-       transform="translate(-5.2932605,2.8517641)" />
   </g>
 </svg>
