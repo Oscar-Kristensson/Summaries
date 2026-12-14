@@ -1,5 +1,5 @@
 import type { FigureSetup } from '../../runtime';
-import { drawStroke } from '../../lib/animations';
+import { drawStroke } from '../../shared/animations';
 
 // Bit order: g f e d c b a
 const SEGMENT_MAP: Record<string, number> = {
@@ -20,6 +20,32 @@ const SEGMENT_MAP: Record<string, number> = {
 const SEGMENTS = ['a', 'b', 'c', 'd', 'e', 'f', 'g'] as const;
 const DUNIT_ANIM_STAGGER: number = 150; // ms
 
+
+const BITS_PER_DIGIT = 4;
+
+function updateBinaryTraces(
+  traces: NodeListOf<Element> | Element[],
+  hhmmss: string,
+  msbFirst = true
+): void {
+    for (let i = traces.length - 1; i >= 0; i--){
+        const trace = traces[traces.length - 1 - i];
+        const digitIndex = Math.floor(i / BITS_PER_DIGIT);
+        const bitInGroup = i % BITS_PER_DIGIT;
+        const bitShift = msbFirst ? BITS_PER_DIGIT - 1 - bitInGroup : bitInGroup;
+
+        const digitChar = hhmmss[digitIndex];
+        const digitValue = digitChar ? Number.parseInt(digitChar, 10) : 0;
+        const isActive = Number.isFinite(digitValue)
+          ? Boolean((digitValue >> bitShift) & 1)
+          : false;
+
+        trace.classList.toggle('active', isActive);
+    }
+}
+
+
+
 function renderDigit(svgElement: SVGGElement, char: string): void {
   const mask = SEGMENT_MAP[char] ?? 0;
 
@@ -29,6 +55,9 @@ function renderDigit(svgElement: SVGGElement, char: string): void {
     el?.classList.toggle('on', isOn);
   });
 }
+
+
+
 
 
 
@@ -51,8 +80,8 @@ const setup: FigureSetup = ({ svg }) => {
         }
     })
 
-    const pcd_traces = svg.querySelectorAll(".pcb-trace ");
-    pcd_traces.forEach((trace, index) => {
+    const pcb_traces = svg.querySelectorAll(".pcb-trace ");
+    pcb_traces.forEach((trace, index) => {
         drawStroke(trace, index * DUNIT_ANIM_STAGGER, 350)
     })
 
@@ -76,6 +105,8 @@ const setup: FigureSetup = ({ svg }) => {
             }
         })
 
+        updateBinaryTraces(pcb_traces, hhmmss)
+
 
 
     }
@@ -93,5 +124,8 @@ const setup: FigureSetup = ({ svg }) => {
 
 
 };
+
+
+
 
 export default setup;

@@ -30,9 +30,9 @@
      showgrid="true"
      showguides="true"
      inkscape:lockguides="false"
-     inkscape:zoom="8"
-     inkscape:cx="97.0625"
-     inkscape:cy="58.6875"
+     inkscape:zoom="32"
+     inkscape:cx="119.51563"
+     inkscape:cy="49.078125"
      inkscape:window-width="2560"
      inkscape:window-height="1369"
      inkscape:window-x="-8"
@@ -1357,14 +1357,9 @@
          sodipodi:nodetypes="ccc"
          class="pcb-trace pcb-trace" />
       <path
-         d="m 116.8283,47.167066 0.22983,0.132692 -1.02258,0.590388 0.86602,0.5"
-         id="path151"
-         sodipodi:nodetypes="cccc"
-         class="pcb-trace pcb-trace" />
-      <path
-         d="m 117.40565,46.833733 0.44633,0.257693 -1.16692,0.67372 1.08253,0.625"
-         id="path152"
-         sodipodi:nodetypes="cccc"
+         d="m 118.56035,46.167067 0.87934,0.507691 -0.57735,0.333333 0.0892,0.0515"
+         id="path154"
+         sodipodi:nodetypes="ccc"
          class="pcb-trace pcb-trace" />
       <path
          d="m 117.983,46.5004 0.66284,0.382692 -0.57736,0.333334 0.25981,0.150003"
@@ -1372,9 +1367,14 @@
          sodipodi:nodetypes="cc"
          class="pcb-trace pcb-trace" />
       <path
-         d="m 118.56035,46.167067 0.87934,0.507691 -0.57735,0.333333 0.0892,0.0515"
-         id="path154"
-         sodipodi:nodetypes="ccc"
+         d="m 117.40565,46.833733 0.44633,0.257693 -1.16692,0.67372 1.08253,0.625"
+         id="path152"
+         sodipodi:nodetypes="cccc"
+         class="pcb-trace pcb-trace" />
+      <path
+         d="m 116.8283,47.167066 0.22983,0.132692 -1.02258,0.590388 0.86602,0.5"
+         id="path151"
+         sodipodi:nodetypes="cccc"
          class="pcb-trace pcb-trace" />
       <path
          d="m 114.96312,48.270981 0.2064,0.119165 0.43301,-0.25 0.86602,0.5"

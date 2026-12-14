@@ -81,6 +81,7 @@ export default defineConfig({
                 ],
             },
             workbox: {
+                maximumFileSizeToCacheInBytes: 5000000,
                 runtimeCaching: [
                     {
                         // Hashed node JSON. CacheFirst with no maxAgeSeconds — the

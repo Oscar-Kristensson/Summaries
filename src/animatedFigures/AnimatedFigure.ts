@@ -1,5 +1,5 @@
 import { getFigureDefinition, type Cleanup, type FigureContext, type FigureDef } from "./runtime";
-
+import { createSheet, loadStylesheets } from "./stylesheets";
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
@@ -9,6 +9,13 @@ const BASE_CSS = `
 svg { display: block; width: 100%; height: 100%; }
 .figure-error { color: var(--error-color, #b00020); font-size: 0.9em; }
 `;
+
+// NOTE: Consider moving to a file
+const BASE_SHEET = createSheet(BASE_CSS);
+
+
+
+
 
 function parseSVG(source: string): SVGSVGElement {
     const doc = new DOMParser().parseFromString(source, 'image/svg+xml');
@@ -72,23 +79,22 @@ class FigureHost extends HTMLElement {
         }
 
         try {
-            const [svgSource, cssSource, mod] = await Promise.all([
+            const [svgSource, cssSource, mod, sharedSheets] = await Promise.all([
                 def.svg(),
                 def.css?.() ?? Promise.resolve(''),
                 def.script?.() ?? Promise.resolve(undefined),
+                loadStylesheets(def.styles ?? []),
             ]);
             if (stale()) return;
 
             // The SVG now defines the host's height; any pre-load ratio was only a placeholder.
             this.style.aspectRatio = mod?.meta?.aspectRatio ?? '';
 
-            const base = document.createElement('style');
-            base.textContent = BASE_CSS;
-            const style = document.createElement('style');
-            style.textContent = cssSource;
             const svg = parseSVG(svgSource);
 
-            this.shadow.replaceChildren(base, style, svg);
+            // Cascade order: base -> shared -> figure's own CSS (own CSS wins).
+            this.shadow.adoptedStyleSheets = [BASE_SHEET, ...sharedSheets, createSheet(cssSource)];
+            this.shadow.replaceChildren(svg);
 
             if (mod?.default) {
                 const ctx: FigureContext = {
@@ -141,15 +147,15 @@ class FigureHost extends HTMLElement {
             try { fn(); } catch (err) { console.error('Figure cleanup failed', err); }
         }
         this.shadow.replaceChildren();
+        this.shadow.adoptedStyleSheets = [];
     }
 
     private showError(message: string) {
-        const base = document.createElement('style');
-        base.textContent = BASE_CSS;
         const p = document.createElement('p');
         p.className = 'figure-error';
         p.textContent = message;
-        this.shadow.replaceChildren(base, p);
+        this.shadow.adoptedStyleSheets = [BASE_SHEET];
+        this.shadow.replaceChildren(p);
     }
 }
 

@@ -1,4 +1,9 @@
 import { registerFigure } from './runtime.ts';
+import { registerStylesheet } from './stylesheets.ts';
+
+
+registerStylesheet('animations', () =>
+    import('./shared/animations.css?inline').then(m => m.default));
 
 export function initialize() {
     registerFigure('site_failedToLoadImage', {
@@ -26,5 +31,6 @@ export function initialize() {
         svg:    () => import('./DigitalDesign/cover/figure.svg?raw').then(m => m.default),
         css:    () => import('./DigitalDesign/cover/figure.css?inline').then(m => m.default),
         script: () => import('./DigitalDesign/cover/figure'),
+        styles: ["animations"]
     });
 }

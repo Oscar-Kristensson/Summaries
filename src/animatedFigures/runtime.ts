@@ -32,7 +32,7 @@ export interface FigureDef {
     svg:       () => Promise<string>;
     css?:      () => Promise<string>       | undefined;
     script?: () => Promise<FigureModule> | undefined;
-    styles?: Array<string>;
+    styles?: Array<string>; // names of stylesheets registered with registerStylesheet()
     aspectRatio?: string;
 }
 

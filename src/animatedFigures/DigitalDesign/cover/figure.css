@@ -61,3 +61,11 @@
         filter: none;
     }
 }
+
+.pcb-trace {
+    transition: stroke 300ms ease-in-out;
+    stroke: hsl(48, 67%, 40%) !important;
+}
+.pcb-trace.active {
+    stroke: hsl(35, 67%, 40%) !important;
+}

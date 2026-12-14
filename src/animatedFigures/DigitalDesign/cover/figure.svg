@@ -255,30 +255,32 @@
   <use class="ic" transform="translate(76.013 39.252)" xlink:href="#g53"/>
   <use class="ic" transform="translate(79.477 37.252)" xlink:href="#g53"/>
   <use class="ic" transform="translate(84.77 34.4)" xlink:href="#g53"/>
-  <path class="pcb-trace pcb-trace" d="m127.16 41.205 4.993 2.8827-8.3189 4.8029"/>
-  <path class="pcb-trace" d="m126.58 41.538 4.56 2.6327-7.7416 4.4696"/>
-  <path class="pcb-trace" d="m126 41.871 4.1269 2.3827-7.2151 4.1656"/>
-  <path class="pcb-trace pcb-trace" d="m125.42 42.205 3.6939 2.1327-6.6738 3.8531"/>
-  <path class="pcb-trace pcb-trace" d="m123.69 43.205 3.2609 1.8827-4.8548 2.8029"/>
-  <path class="pcb-trace pcb-trace" d="m123.11 43.538 2.8279 1.6327-4.2774 2.4696"/>
-  <path class="pcb-trace pcb-trace" d="m122.54 43.871 2.3949 1.3827-3.7001 2.1363"/>
-  <path class="pcb-trace pcb-trace" d="m121.96 44.205 1.9619 1.1327-3.1227 1.8029"/>
-  <path class="pcb-trace pcb-trace" d="m116.83 47.167 0.22983 0.13269-1.0226 0.59039 0.86602 0.5"/>
-  <path class="pcb-trace pcb-trace" d="m117.41 46.834 0.44633 0.25769-1.1669 0.67372 1.0825 0.625"/>
-  <path class="pcb-trace pcb-trace" d="m117.98 46.5 0.66284 0.38269-0.57736 0.33333 0.25981 0.15"/>
-  <path class="pcb-trace pcb-trace" d="m118.56 46.167 0.87934 0.50769-0.57735 0.33333 0.0892 0.0515"/>
-  <path class="pcb-trace pcb-trace" d="m114.96 48.271 0.2064 0.11916 0.43301-0.25 0.86602 0.5"/>
-  <path class="pcb-trace pcb-trace" d="m114.39 48.604 0.4229 0.24416 0.57735-0.33333 0.52662 0.30404"/>
-  <path class="pcb-trace pcb-trace" d="m113.81 48.938 0.6394 0.36916 0.7217-0.41666 0.43301 0.25"/>
-  <path class="pcb-trace pcb-trace" d="m113.23 49.271 0.2064 0.11916 0.64951 0.375 0.86603-0.5 0.57761 0.33348"/>
-  <path class="pcb-trace pcb-trace" d="m109.7 51.139 2.1154 1.2213 3.3322-1.9239"/>
-  <path class="pcb-trace" d="m109.2 51.519 2.6134 1.5088 3.9096-2.2572"/>
-  <path class="pcb-trace" d="m108.52 51.789 3.299 1.9047 4.487-2.5905"/>
-  <path class="pcb-trace pcb-trace" d="m107.94 52.123 3.8763 2.238 5.0643-2.9239"/>
-  <path class="pcb-trace pcb-trace" d="m106.21 53.123 4.4536 2.5713 6.7964-3.9239"/>
-  <path class="pcb-trace pcb-trace" d="m105.63 53.456 5.031 2.9046 7.3737-4.2572"/>
-  <path class="pcb-trace pcb-trace" d="m105.05 53.789 5.6084 3.238 7.951-4.5905"/>
-  <path class="pcb-trace pcb-trace" d="m104.58 54.185 6.1857 3.5713 8.4202-4.9864"/>
+  <g>
+   <path class="pcb-trace pcb-trace" d="m127.16 41.205 4.993 2.8827-8.3189 4.8029"/>
+   <path class="pcb-trace" d="m126.58 41.538 4.56 2.6327-7.7416 4.4696"/>
+   <path class="pcb-trace" d="m126 41.871 4.1269 2.3827-7.2151 4.1656"/>
+   <path class="pcb-trace pcb-trace" d="m125.42 42.205 3.6939 2.1327-6.6738 3.8531"/>
+   <path class="pcb-trace pcb-trace" d="m123.69 43.205 3.2609 1.8827-4.8548 2.8029"/>
+   <path class="pcb-trace pcb-trace" d="m123.11 43.538 2.8279 1.6327-4.2774 2.4696"/>
+   <path class="pcb-trace pcb-trace" d="m122.54 43.871 2.3949 1.3827-3.7001 2.1363"/>
+   <path class="pcb-trace pcb-trace" d="m121.96 44.205 1.9619 1.1327-3.1227 1.8029"/>
+   <path class="pcb-trace pcb-trace" d="m118.56 46.167 0.87934 0.50769-0.57735 0.33333 0.0892 0.0515"/>
+   <path class="pcb-trace pcb-trace" d="m117.98 46.5 0.66284 0.38269-0.57736 0.33333 0.25981 0.15"/>
+   <path class="pcb-trace pcb-trace" d="m117.41 46.834 0.44633 0.25769-1.1669 0.67372 1.0825 0.625"/>
+   <path class="pcb-trace pcb-trace" d="m116.83 47.167 0.22983 0.13269-1.0226 0.59039 0.86602 0.5"/>
+   <path class="pcb-trace pcb-trace" d="m114.96 48.271 0.2064 0.11916 0.43301-0.25 0.86602 0.5"/>
+   <path class="pcb-trace pcb-trace" d="m114.39 48.604 0.4229 0.24416 0.57735-0.33333 0.52662 0.30404"/>
+   <path class="pcb-trace pcb-trace" d="m113.81 48.938 0.6394 0.36916 0.7217-0.41666 0.43301 0.25"/>
+   <path class="pcb-trace pcb-trace" d="m113.23 49.271 0.2064 0.11916 0.64951 0.375 0.86603-0.5 0.57761 0.33348"/>
+   <path class="pcb-trace pcb-trace" d="m109.7 51.139 2.1154 1.2213 3.3322-1.9239"/>
+   <path class="pcb-trace" d="m109.2 51.519 2.6134 1.5088 3.9096-2.2572"/>
+   <path class="pcb-trace" d="m108.52 51.789 3.299 1.9047 4.487-2.5905"/>
+   <path class="pcb-trace pcb-trace" d="m107.94 52.123 3.8763 2.238 5.0643-2.9239"/>
+   <path class="pcb-trace pcb-trace" d="m106.21 53.123 4.4536 2.5713 6.7964-3.9239"/>
+   <path class="pcb-trace pcb-trace" d="m105.63 53.456 5.031 2.9046 7.3737-4.2572"/>
+   <path class="pcb-trace pcb-trace" d="m105.05 53.789 5.6084 3.238 7.951-4.5905"/>
+   <path class="pcb-trace pcb-trace" d="m104.58 54.185 6.1857 3.5713 8.4202-4.9864"/>
+  </g>
   <g transform="translate(7.0682 2.8063)">
    <g transform="translate(.25981 .037499)" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".075">
     <path d="m112.4 49.969v-0.7l-4.8097-2.7769v0.7z" fill="#515151" style="paint-order:markers fill stroke"/>
