@@ -1,0 +1,117 @@
+.table-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+
+
+}
+
+.table-warp {
+    width: fit-content;
+    border: 1px solid #d0d7de;
+    border-radius: 8px;
+    overflow-x: auto;
+    max-width: 100%;
+
+}
+
+
+.table-warp table {
+    border-collapse: collapse;
+    width: max-content;
+    min-width: min(30vw, 400px);
+
+}
+
+.table-warp table thead th {
+    border: none;
+    outline: none;
+    margin: none;
+}
+
+.table-warp table thead tr:first-child th:first-child {
+    border-radius: 106x;
+}
+
+.table-warp thead tr:last-child th {
+    border-bottom: 2px solid lightgray;
+}
+
+.table-warp table td,
+.table-warp table th {
+    border-bottom: 1px solid lightgray;
+    padding: 0 1rem 0 1rem;
+    overflow-wrap: break-word;
+    max-width: 50ch;
+}
+
+.table-warp table thead {
+    background-color: #efefef;
+
+}
+
+
+
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+}
+
+
+/*
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: #1f2328;
+  background: #ffffff;
+}
+
+table caption {
+  text-align: left;
+  font-weight: 600;
+  padding: 0.875rem 1rem 0.5rem;
+  color: #1f2328;
+}
+
+table th,
+table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+table thead th {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #57606a;
+  background: #f6f8fa;
+  border-bottom: 2px solid #d0d7de;
+}
+
+table tbody tr:hover {
+  background: #f9fafb;
+}
+
+table tfoot th,
+table tfoot td {
+  font-weight: 600;
+  background: #f6f8fa;
+  border-top: 2px solid #d0d7de;
+  border-bottom: none;
+}
+
+table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+*/

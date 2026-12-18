@@ -5,6 +5,7 @@ import * as db from '../db'
 import * as anm from "../animatedFigures";
 import { hasBook } from '../db/struct';
 import * as page from "../page"
+import { HttpError } from '../db/router';
 
 
 
@@ -77,9 +78,11 @@ export function App(): HTMLElement {
     })
     .catch(error => {
         if (error instanceof db.ManifestVersionError) {
-            console.error("The mainfest version does not match, aborted loading", error)
+            console.error("The manifest version does not match, aborted loading", error);
+        } else if (error instanceof HttpError) {
+            console.error("The manifest request failed to load, aborted loading", error)
         }
-        page.err.showErrorScreen("Failed to load Summaries", "The summaries website is currently experiencing some problems. Try to reloading the page and wait until the page gets back online.")
+        page.err.showErrorScreen("Failed to load Summaries", "The summaries website is currently experiencing some problems. Try to reloading the page, if it does not work just wait until the page gets back online.")
     })
 
     ;

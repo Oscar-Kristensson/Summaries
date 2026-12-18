@@ -158,7 +158,7 @@ h5 {
 
 .chunk-content > .full,
 .chunk-content > img,
-.chunk-content > table,
+.chunk-content > .table-container,
 .chunk-content > figure,
 .chunk-content > .placeholder.figure {
   grid-column: full;

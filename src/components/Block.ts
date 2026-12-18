@@ -5,6 +5,7 @@ import { SimpleEnv } from "./Environment";
 import { Image } from "./Image";
 import * as i18n from "../i18n"
 import { Plot } from "./Plot";
+import { Table } from "./Table";
 
 // Adjust these imports/helpers as needed based on your project
 declare function renderFuncCall(block: any): HTMLElement;
@@ -84,9 +85,7 @@ export function renderBlock(block: BlockNode, lang: i18n.Locale): HTMLElement {
         case 'func_call':
             return renderFuncCall(block);
         case 'table':
-            return h('table', {}, block.rows.map(row =>
-                h('tr', {}, row.cells.map(cell => h('td', {}, cell.blocks.map(block => renderBlock(block, lang)))))
-            ));
+            return Table(block, lang)
         case 'list':
             return h(block.ordered ? 'ol' : 'ul', {}, block.items.map(item =>
                 h('li', {}, item.blocks.map(block => renderBlock(block, lang)))

@@ -2,4 +2,4 @@ export { loadManifest, loadChunk, currentLabel, loadBookIndex, ManifestVersionEr
 export type { DBBookIndex, DBManifest } from "./struct"
 export { hasBook } from "./struct"
 
-export { type BlockMathBlockT, type InlineMathInlineT, type TheoremBlockT, type ImageBlockT } from "./ast"
+export { type BlockMathBlockT, type InlineMathInlineT, type TheoremBlockT, type ImageBlockT, type TableBlockT, type TableRowT, type TableCellT } from "./ast"
