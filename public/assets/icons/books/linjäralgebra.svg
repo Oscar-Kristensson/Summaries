@@ -1,0 +1,48 @@
+<svg width="99.8" height="99.8" color="#f8fafc" aria-hidden="true" version="1.1" viewBox="-574.95 -2024.9 3598.6 3578.6" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+ <defs>
+  <path id="MJX-49-TEX-S3-5B" d="m247-949v2399h269v-62h-207v-2275h207v-62z"/>
+  <path id="MJX-49-TEX-I-1D44E" d="m33 157q0 101 76 192t171 92q51 0 90-49 16 30 46 30 13 0 23-8t10-20q0-13-37-160t-38-166q0-25 7-33t21-9q9 1 20 9 21 20 41 96 6 20 10 21 2 1 10 1h4q19 0 19-9 0-6-5-27t-20-54-32-50q-13-13-32-21-8-2-24-2-34 0-57 15t-30 31l-6 15q-1 1-4-1-2-2-4-4-59-56-120-56-55 0-97 40t-42 127zm318 171q0 6-5 22t-23 35-46 20q-35 0-67-31t-50-81q-29-79-41-164 0-3 0-11t-1-12q0-45 18-62t43-18q38 0 75 33t44 51q2 4 27 107t26 111z"/>
+  <path id="MJX-49-TEX-I-1D44F" d="m73 647q0 10 4 23t12 13q1 0 72 5t73 6q12 0 12-9t-34-143q-8-34-17-70t-15-54l-4-19q0-3 6 3 49 40 101 40 62 0 100-46t39-116q0-111-79-201t-170-90q-50 0-91 38t-42 123v9q0 21 8 58t49 197q50 197 50 209t-38 14q-5 0-8 0h-5q-10 0-13 0t-7 3-3 7zm263-322v6q0 74-61 74-17 0-35-8t-33-21-26-24-18-22l-6-8-21-86q-22-86-22-122 0-48 24-72 16-16 40-16 33 0 67 32 25 23 40 56t33 105 18 106z"/>
+  <path id="MJX-49-TEX-I-1D450" d="m34 159q0 109 86 196t186 87q56 0 88-24t33-63q0-29-19-49t-48-21q-19 0-30 10t-11 30 11 34 22 21 14 6h1q0 2-6 6t-21 8-34 4q-30 0-57-14-21-9-43-31-44-44-64-124t-21-116q0-46 26-69 22-24 58-24h4q112 0 185 85 9 10 12 10 4 0 13-9t10-14-9-15-29-28-45-30-64-25-80-11q-75 0-121 48t-47 122z"/>
+  <path id="MJX-49-TEX-I-1D451" d="m366 683q1 0 72 5t73 6q12 0 12-8 0-7-73-302t-75-301-1-15q0-42 28-42 9 1 20 9 21 20 41 96 6 20 10 21 2 1 10 1h8q15 0 15-8 0-5-3-16-13-50-30-81t-28-40-28-16q-8-2-24-2-34 0-57 15t-30 31l-6 15q-1 1-4-1-2-2-4-4-59-56-120-56-55 0-97 40t-42 127q0 48 20 98t48 86q47 57 94 79t85 22q56 0 84-42 5-6 5-4 1 4 27 109t28 111q0 13-7 16t-39 5h-21q-6 6-6 8t2 19q5 19 13 19zm-14-357q-23 79-75 79-35 0-67-31t-50-81q-29-79-41-164 0-3 0-11t-1-12q0-45 18-62t43-18q54 0 111 72l8 11z"/>
+  <path id="MJX-49-TEX-S3-5D" d="m11 1388v62h269v-2399h-269v62h207v2275z"/>
+ </defs>
+ <g transform="matrix(1 0 0 -1 -328.13 14.423)" stroke="#f8fafc" stroke-width="0">
+  <g data-mml-node="math">
+   <g data-mml-node="mrow">
+    <g transform="translate(0 -.5)" data-mml-node="mo">
+     <use fill="#000000" data-c="5B" xlink:href="#MJX-49-TEX-S3-5B"/>
+    </g>
+    <g transform="translate(528)" data-mml-node="mtable">
+     <g transform="translate(0,700)" data-mml-node="mtr">
+      <g data-mml-node="mtd">
+       <g data-mml-node="mi">
+        <use fill="#000000" data-c="1D44E" xlink:href="#MJX-49-TEX-I-1D44E"/>
+       </g>
+      </g>
+      <g transform="translate(1574.5)" data-mml-node="mtd">
+       <g data-mml-node="mi">
+        <use fill="#000000" data-c="1D44F" xlink:href="#MJX-49-TEX-I-1D44F"/>
+       </g>
+      </g>
+     </g>
+     <g transform="translate(0,-700)" data-mml-node="mtr">
+      <g transform="translate(48)" data-mml-node="mtd">
+       <g data-mml-node="mi">
+        <use fill="#000000" data-c="1D450" xlink:href="#MJX-49-TEX-I-1D450"/>
+       </g>
+      </g>
+      <g transform="translate(1529)" data-mml-node="mtd">
+       <g data-mml-node="mi">
+        <use fill="#000000" data-c="1D451" xlink:href="#MJX-49-TEX-I-1D451"/>
+       </g>
+      </g>
+     </g>
+    </g>
+    <g transform="translate(2577 -.5)" data-mml-node="mo">
+     <use fill="#000000" data-c="5D" xlink:href="#MJX-49-TEX-S3-5D"/>
+    </g>
+   </g>
+  </g>
+ </g>
+</svg>

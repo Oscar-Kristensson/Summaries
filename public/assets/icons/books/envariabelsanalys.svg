@@ -1,0 +1,13 @@
+<svg width="9.1732mm" height="9.1732mm" version="1.1" viewBox="0 0 9.1732 9.1732" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+ <defs>
+  <marker id="Triangle" overflow="visible" markerHeight="1" markerWidth="1" orient="auto-start-reverse" preserveAspectRatio="xMidYMid" viewBox="0 0 1 1">
+   <path transform="scale(.5)" d="m5.77 0-8.65 5v-10z" fill="context-stroke" fill-rule="evenodd" stroke="context-stroke" stroke-width="1pt"/>
+  </marker>
+ </defs>
+ <g transform="translate(-145.48 -136.42)">
+  <path d="m146.48 139.42c3 0 4 1.501 6 1.501v3.499h-6z" fill="#9cdaff" style="paint-order:markers fill stroke"/>
+  <path d="m146.48 139.42c3 0 4 1.501 6 1.501" fill="none" stroke="#0084d5" stroke-linecap="round" stroke-linejoin="round" stroke-width=".15" style="paint-order:markers fill stroke"/>
+  <path id="path5" d="m146.48 144.42v-7" fill="none" marker-end="url(#Triangle)" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".15" style="paint-order:markers fill stroke"/>
+  <use transform="rotate(90 146.48 144.42)" xlink:href="#path5"/>
+ </g>
+</svg>

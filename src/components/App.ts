@@ -6,6 +6,7 @@ import * as anm from "../animatedFigures";
 import { hasBook } from '../db/struct';
 import * as page from "../page"
 import { HttpError } from '../db/router';
+import { Button } from './Button';
 
 
 
@@ -60,7 +61,9 @@ export function App(): HTMLElement {
     db.loadManifest().then(m => {
         mainfest = m;
         m.books.forEach(b => {
-            const btn = h('button', { 'data-book': b.name }, [b.name]) as HTMLElement;
+            console.log(b);
+            const btn = Button(b.course_name, `assets/icons/books/${b.name.toLowerCase()}.svg`);
+            // const btn = h('button', { 'data-book': b.name }, [b.name]) as HTMLElement;
             btn.addEventListener('click', () => {
                 navigate(b.name)
             });

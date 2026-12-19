@@ -7,6 +7,7 @@ export const SUPPORTED_MANIFEST_VERSION = '0.1.0';
 export interface DBManifestBookEntry {
     name: string,
     chunk_count: number,
+    course_name: string,
 }
 
 export interface DBManifest {

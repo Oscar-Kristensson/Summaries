@@ -1,0 +1,41 @@
+<svg width="7.214mm" height="7.214mm" version="1.1" viewBox="0 0 7.214 7.214" xmlns="http://www.w3.org/2000/svg">
+ <g transform="translate(-121.67 -75.692)">
+  <g class="dunit" transform="matrix(.95889 0 0 .95858 9.5177 42.72)" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".1043">
+   <g transform="translate(3.2739 -1.8902)">
+    <path d="m118.4 42.346 9e-3 -0.5 2.5801-1.5 9e-3 0.5z" fill="#787878" style="paint-order:markers fill stroke"/>
+    <path d="m118.41 41.846-4.5248-2.5988v0.5052l4.5158 2.5937z" fill="#9f9f9f" style="paint-order:markers fill stroke"/>
+    <path d="m120.99 40.346-4.5158-2.5937-2.5891 1.4948 4.5248 2.5988z" fill="#afafaf" style="paint-order:markers fill stroke"/>
+   </g>
+   <g class="segment_display" transform="matrix(.32976 0 0 .32976 88.527 31.848)">
+    <g class="segment b" transform="translate(4.9689e-7 -5)" data-seg="b">
+     <path class="bottom" d="m95.263 20 3.4641 2h1.732v-1h-1.732l-3.4641-2z" fill="#590000" style="paint-order:markers fill stroke"/>
+     <path class="upper" d="m95.263 19 3.4641 2h1.732v-1l-3.4641-2h-1.732z" fill="#f00" style="paint-order:markers fill stroke"/>
+    </g>
+    <g class="segment c" transform="translate(5.1961 -2)" data-seg="c">
+     <path class="bottom" d="m95.263 20 3.4641 2h1.732v-1h-1.732l-3.4641-2z" fill="#590000" style="paint-order:markers fill stroke"/>
+     <path class="upper" d="m95.263 19 3.4641 2h1.732v-1l-3.4641-2h-1.732z" fill="#f00" style="paint-order:markers fill stroke"/>
+    </g>
+    <g class="segment g" transform="matrix(-1 0 0 1 195.72 -2)" data-seg="g">
+     <path class="bottom" d="m95.263 20 3.4641 2h1.732v-1h-1.732l-3.4641-2z" fill="#414141" style="paint-order:markers fill stroke"/>
+     <path class="upper" d="m95.263 19 3.4641 2h1.732v-1l-3.4641-2h-1.732z" fill="#878787" style="paint-order:markers fill stroke"/>
+    </g>
+    <g class="segment e" transform="translate(0,1)" data-seg="e">
+     <path class="bottom" d="m95.263 20 3.4641 2h1.732v-1h-1.732l-3.4641-2z" fill="#414141" style="paint-order:markers fill stroke"/>
+     <path class="upper" d="m95.263 19 3.4641 2h1.732v-1l-3.4641-2h-1.732z" fill="#878787" style="paint-order:markers fill stroke"/>
+    </g>
+    <g class="segment d" transform="matrix(-1 0 0 1 200.92 1)" data-seg="d">
+     <path class="bottom" d="m95.263 20 3.4641 2h1.732v-1h-1.732l-3.4641-2z" fill="#414141" style="paint-order:markers fill stroke"/>
+     <path class="upper" d="m95.263 19 3.4641 2h1.732v-1l-3.4641-2h-1.732z" fill="#878787" style="paint-order:markers fill stroke"/>
+    </g>
+    <g class="segment a" transform="matrix(-1 0 0 1 190.53 -5)" data-seg="a">
+     <path class="bottom" d="m95.263 20 3.4641 2h1.732v-1h-1.732l-3.4641-2z" fill="#590000" style="paint-order:markers fill stroke"/>
+     <path class="upper" d="m95.263 19 3.4641 2h1.732v-1l-3.4641-2h-1.732z" fill="#f00" style="paint-order:markers fill stroke"/>
+    </g>
+    <g class="segment f" transform="translate(-5.1962 -2)" data-seg="f">
+     <path class="bottom" d="m95.263 20 3.4641 2h1.732v-1h-1.732l-3.4641-2z" fill="#414141" style="paint-order:markers fill stroke"/>
+     <path class="upper" d="m95.263 19 3.4641 2h1.732v-1l-3.4641-2h-1.732z" fill="#878787" style="paint-order:markers fill stroke"/>
+    </g>
+   </g>
+  </g>
+ </g>
+</svg>
