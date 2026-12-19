@@ -28,7 +28,7 @@ interface EnvironmentProps {
 function EnvTitle(label: string, title?: db.InlineNode[] | null): HTMLElement {
     const hasTitle = !!title?.length;
     return h('div', { class: 'env-title' }, [
-        h('span', { class: 'env-label' }, [label + ": "]),
+        h('span', { class: 'env-label' }, [hasTitle ? label + ": " : label]),
         ...(hasTitle
             ? [h('span', { class: 'env-name' }, title!.map(renderInline))]
             : []),

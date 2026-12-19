@@ -39,7 +39,7 @@ function TheoremTitle(kind: TheoremKind, title: InlineNode[] | null | undefined,
     )
 
     if (!title || title === null) {
-        return h('span', {}, [utils.capitalizeFirstLetter(i18n.t("theorem"))]);
+        return h('strong', {}, [utils.capitalizeFirstLetter(i18n.t("theorem"))]);
     }
 
 
