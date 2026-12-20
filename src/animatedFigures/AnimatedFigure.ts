@@ -6,7 +6,8 @@ import { createSheet, loadStylesheets } from "./stylesheets";
 
 const BASE_CSS = `
 :host { display: block; width: 100%; }
-svg { display: block; width: 100%; height: 100%; }
+.stage { position: relative; width: 100%; height: 100%; }
+svg, canvas { display: block; width: 100%; height: 100%; }
 .figure-error { color: var(--error-color, #b00020); font-size: 0.9em; }
 `;
 
@@ -80,33 +81,54 @@ class FigureHost extends HTMLElement {
 
         try {
             const [svgSource, cssSource, mod, sharedSheets] = await Promise.all([
-                def.svg(),
+                def.svg?.() ?? Promise.resolve(undefined),   // svg is now optional
                 def.css?.() ?? Promise.resolve(''),
                 def.script?.() ?? Promise.resolve(undefined),
                 loadStylesheets(def.styles ?? []),
             ]);
             if (stale()) return;
 
-            // The SVG now defines the host's height; any pre-load ratio was only a placeholder.
-            this.style.aspectRatio = mod?.meta?.aspectRatio ?? '';
+            // SVG defines its own height, so the placeholder ratio can go.
+            // Canvas/WebGL figures have no intrinsic height, so the ratio must stay.
+            this.style.aspectRatio = svgSource
+                ? (mod?.meta?.aspectRatio ?? '')
+                : (mod?.meta?.aspectRatio ?? def.aspectRatio ?? '');
 
-            const svg = parseSVG(svgSource);
+            const stage = document.createElement('div');
+            stage.className = 'stage';
+            let svg: SVGSVGElement | null = null;
+            if (svgSource) { svg = parseSVG(svgSource); stage.append(svg); }
 
-            // Cascade order: base -> shared -> figure's own CSS (own CSS wins).
             this.shadow.adoptedStyleSheets = [BASE_SHEET, ...sharedSheets, createSheet(cssSource)];
-            this.shadow.replaceChildren(svg);
+            this.shadow.replaceChildren(stage);
 
             if (mod?.default) {
                 const ctx: FigureContext = {
-                    host: this,
-                    root: this.shadow,
-                    svg,
+                    host: this, root: this.shadow, stage,
+                    get svg() {
+                        if (!svg) throw new Error('This figure has no SVG');
+                        return svg;
+                    },
                     signal: abort.signal,
                     reducedMotion: prefersReducedMotion(),
+                    dpr: Math.min(window.devicePixelRatio || 1, 2),
                     frame: (cb) => this.startLoop(cb, runId),
+                    onResize: (cb) => {
+                        const ro = new ResizeObserver(([e]) => {
+                            const { width, height } = e.contentRect;
+                            if (width && height) cb(width, height);
+                        });
+                        ro.observe(stage);
+                        this.cleanups.push(() => ro.disconnect());
+                    },
                     onCleanup: (fn) => { this.cleanups.push(fn); },
                 };
-                const ret = mod.default(ctx);
+
+                const ret = await mod.default(ctx);
+                if (stale()) {                       // unmounted while async setup was running
+                    if (typeof ret === 'function') ret();
+                    return;
+                }
                 if (typeof ret === 'function') this.cleanups.push(ret);
             }
         } catch (err) {
