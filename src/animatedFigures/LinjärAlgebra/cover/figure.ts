@@ -8,11 +8,15 @@ import {
 import type * as ThreeNamespace from "three";
 
 import type { FigureSetup } from "../../runtime";
+import { h } from "../../../framework";
 
 // export const meta = { aspectRatio: "16 / 9" };
 
 const setup: FigureSetup = async (ctx) => {
     const { THREE, renderer, scene, camera } = await mountThree(ctx);
+
+    const gradientContainer = h("div", { class: "gradient" }, []);
+    ctx.stage.appendChild(gradientContainer);
 
     const rotationRadius: number = 6;
     camera.position.y = 3;

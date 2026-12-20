@@ -103,6 +103,7 @@ html, body {
     grid-area: sidebar;
     border-radius: 0 0.5rem 0.5rem 0;
     border-right: solid #c0c0c0 1px;
+    z-index: 1;
 }
 
 .document {
