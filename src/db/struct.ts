@@ -1,19 +1,19 @@
 import * as utils from "../utils";
 
 export const BASE = import.meta.env.BASE_URL;
-export const BASE_DB = `${BASE}db/`
-export const SUPPORTED_MANIFEST_VERSION = '0.1.0';
+export const BASE_DB = `${BASE}db/`;
+export const SUPPORTED_MANIFEST_VERSION = "0.1.0";
 
 export interface DBManifestBookEntry {
-    name: string,
-    chunk_count: number,
-    course_name: string,
+    name: string;
+    chunk_count: number;
+    course_name: string;
 }
 
 export interface DBManifest {
-    version: string,
-    generated_at: string,
-    books: Array<DBManifestBookEntry>
+    version: string;
+    generated_at: string;
+    books: Array<DBManifestBookEntry>;
 }
 
 export type Difficulty = "bachelor" | "master";
@@ -28,9 +28,7 @@ export interface DBBookIndex {
     tags: string[];
     authors: string[];
     difficulty: Difficulty;
-
 }
-
 
 export interface DBChunk {
     blocks: unknown[];
@@ -38,12 +36,14 @@ export interface DBChunk {
 }
 
 export function hasBook(bookID: string, mainfest: DBManifest) {
-    return mainfest.books.some(book => book.name === bookID);
+    return mainfest.books.some((book) => book.name === bookID);
 }
 
 // Validation
 
-export function isDBManifestBookEntry(data: unknown): data is DBManifestBookEntry {
+export function isDBManifestBookEntry(
+    data: unknown,
+): data is DBManifestBookEntry {
     if (typeof data !== "object" || data === null) return false;
 
     const candidate = data as Record<string, unknown>;
@@ -72,13 +72,14 @@ export function isDBManifest(data: unknown): data is DBManifest {
     );
 }
 
-
 export function isDBBookIndex(data: unknown): data is DBBookIndex {
     if (typeof data !== "object" || data === null) return false;
 
     const candidate = data as Record<string, unknown>;
 
-    const descriptionIsValid = typeof candidate.description === "string" || candidate.description == null
+    const descriptionIsValid =
+        typeof candidate.description === "string" ||
+        candidate.description == null;
     if (!descriptionIsValid) {
         return false;
     }
@@ -89,16 +90,24 @@ export function isDBBookIndex(data: unknown): data is DBBookIndex {
         return false;
     }
 
-    if (!candidate.authors.every(author => typeof author === "string")) {
-        console.warn(`every author ${candidate.authors} must be of type string`);
+    if (!candidate.authors.every((author) => typeof author === "string")) {
+        console.warn(
+            `every author ${candidate.authors} must be of type string`,
+        );
         return false;
     }
 
-    if (!utils.oneOf(candidate.difficulty, [undefined, null, "bachelor", "master"])) {
+    if (
+        !utils.oneOf(candidate.difficulty, [
+            undefined,
+            null,
+            "bachelor",
+            "master",
+        ])
+    ) {
         console.warn("Candidate difficulty invalid", candidate.difficulty);
         return false;
     }
-
 
     return (
         Array.isArray(candidate.chunks) &&
@@ -110,7 +119,7 @@ export function isDBBookIndex(data: unknown): data is DBBookIndex {
         candidate.symbol_table !== null &&
         !Array.isArray(candidate.symbol_table) &&
         Object.values(candidate.symbol_table as Record<string, unknown>).every(
-            (val) => typeof val === "string"
+            (val) => typeof val === "string",
         ) &&
         Array.isArray(candidate.tags) &&
         candidate.tags.every((item) => typeof item === "string")
