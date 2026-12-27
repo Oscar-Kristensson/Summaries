@@ -84,7 +84,7 @@ html, body {
 .app {
     display: grid;
     height: 100vh;
-    grid-template-columns: 200px 1fr;
+    grid-template-columns: 300px 1fr;
     grid-template-areas:
     "sidebar document"
     ;
@@ -94,16 +94,9 @@ html, body {
 
 
 .sidebar {
-    display: block;
-    align-items: flex-start;
-    flex-direction: column;
     width: 100%;
     flex-shrink: 0;
-    overflow-y: auto; /* only if sidebar itself might need to scroll */
     grid-area: sidebar;
-    border-radius: 0 0.5rem 0.5rem 0;
-    border-right: solid #c0c0c0 1px;
-    z-index: 1;
 }
 
 .document {

@@ -16,7 +16,9 @@ export function App(): HTMLElement {
     // const nav = h("nav", { class: "sidebar" }, []) as HTMLElement;
     const manifest = new SmartVar<db.DBManifest | undefined>(undefined);
 
-    const sidebar = Sidebar(manifest, navigate);
+    const bookIndex = new SmartVar<db.DBBookIndex | undefined>(undefined);
+
+    const sidebar = Sidebar(manifest, bookIndex, navigate);
     const host = h("div", { class: "book-host" }, []) as HTMLElement;
 
     let current: { id: string; ctrl: AbortController } | null = null;
@@ -30,7 +32,7 @@ export function App(): HTMLElement {
 
         const ctrl = new AbortController();
         current = { id, ctrl };
-        host.appendChild(Document(id, chunkStore, ctrl.signal));
+        host.appendChild(Document(id, bookIndex, chunkStore, ctrl.signal));
 
         sidebar
             .querySelectorAll("button")

@@ -5,9 +5,11 @@ import * as db from "../db";
 import { Cover } from "./Cover";
 import * as page from "../page";
 import * as i18n from "../i18n";
+import { SmartVar } from "../framework";
 
 export function Document(
     bookID: string,
+    bookIndex: SmartVar<db.DBBookIndex | undefined>,
     chunkStore: data.ChunkStore,
     signal: AbortSignal,
 ): HTMLElement {
@@ -22,6 +24,7 @@ export function Document(
     db.loadBookIndex(bookID)
         .then((index) => {
             if (signal.aborted) return; // user already switched away
+            bookIndex.v = index;
             documentElement.appendChild(Cover(`${bookID}_cover`, true, index));
             documentElement.setAttribute("lang", index.language);
             page.page.setTitle(index.course);

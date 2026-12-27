@@ -2,7 +2,7 @@ import * as utils from "../utils";
 
 export const BASE = import.meta.env.BASE_URL;
 export const BASE_DB = `${BASE}db/`;
-export const SUPPORTED_MANIFEST_VERSION = "0.1.0";
+export const SUPPORTED_MANIFEST_VERSION = "0.2.0";
 
 export interface DBManifestBookEntry {
     name: string;
@@ -18,6 +18,13 @@ export interface DBManifest {
 
 export type Difficulty = "bachelor" | "master";
 
+export interface DBHeadingOutlineEntry {
+    level: number;
+    title: string;
+    id: string;
+    block: number;
+}
+
 export interface DBBookIndex {
     chunks: string[];
     course: string;
@@ -25,6 +32,7 @@ export interface DBBookIndex {
     language: string;
     name: string;
     symbol_table: Record<string, string>;
+    outline: DBHeadingOutlineEntry[];
     tags: string[];
     authors: string[];
     difficulty: Difficulty;
@@ -72,6 +80,21 @@ export function isDBManifest(data: unknown): data is DBManifest {
     );
 }
 
+export function isDBHeadingOutlineEntry(
+    data: unknown,
+): data is DBHeadingOutlineEntry {
+    if (typeof data !== "object" || data === null) return false;
+
+    const candidate = data as Record<string, unknown>;
+
+    return (
+        typeof candidate.level === "number" &&
+        typeof candidate.title === "string" &&
+        typeof candidate.id === "string" &&
+        typeof candidate.id === "number"
+    );
+}
+
 export function isDBBookIndex(data: unknown): data is DBBookIndex {
     if (typeof data !== "object" || data === null) return false;
 
@@ -80,8 +103,15 @@ export function isDBBookIndex(data: unknown): data is DBBookIndex {
     const descriptionIsValid =
         typeof candidate.description === "string" ||
         candidate.description == null;
+
     if (!descriptionIsValid) {
         return false;
+    }
+
+    if (
+        Array.isArray(candidate.outline) &&
+        candidate.outline.every((o) => isDBHeadingOutlineEntry(o))
+    ) {
     }
 
     // NOTE: This should be refactored to return the errors somehow

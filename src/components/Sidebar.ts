@@ -3,9 +3,11 @@ import { h, SmartVar } from "../framework";
 import "../styles/image.css";
 import "../styles/table.css";
 import { Button } from "./Button";
+import { Outline } from "./Outline";
 
 export function Sidebar(
     manifest: SmartVar<db.DBManifest | undefined>,
+    bookIndex: SmartVar<db.DBBookIndex | undefined>,
     navigate: (page: string) => void,
 ): HTMLElement {
     const bookButtonsContainer = h("div", { class: "book-buttons" }, []);
@@ -26,5 +28,12 @@ export function Sidebar(
         bookButtonsContainer.replaceChildren(...buttons);
     });
 
-    return h("div", { class: "sidebar" }, [bookButtonsContainer]);
+    bookIndex.subscribe((i) => {
+        console.log(i);
+    });
+
+    return h("div", { class: "sidebar" }, [
+        bookButtonsContainer,
+        Outline(bookIndex, navigate),
+    ]);
 }
