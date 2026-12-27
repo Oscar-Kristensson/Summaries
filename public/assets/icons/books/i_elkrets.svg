@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="17.171814mm"
+   height="17.171814mm"
+   viewBox="0 0 17.171814 17.171813"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.2 (f4327f4, 2025-05-13)"
+   sodipodi:docname="i_elkrets.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#999999"
+     borderopacity="1"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="5.8810095"
+     inkscape:cx="56.792971"
+     inkscape:cy="21.509913"
+     inkscape:window-width="2560"
+     inkscape:window-height="1369"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-123.42204,-51.338703)">
+    <g
+       id="g1"
+       transform="translate(1.5259833)">
+      <g
+         id="g12"
+         inkscape:label="Resistor"
+         transform="matrix(2.9126157,0,0,2.9126157,59.192549,16.235374)">
+        <rect
+           style="fill:none;stroke:#000000;stroke-width:0.137334;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-dashoffset:0;paint-order:normal"
+           id="rect2"
+           width="1.0478392"
+           height="3.2763767"
+           x="24.47608"
+           y="13.361812"
+           ry="0.19287023"
+           rx="0.19287023" />
+      </g>
+      <path
+         style="fill:none;stroke:#000000;stroke-width:0.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-dashoffset:0"
+         d="m 132.00794,55.153196 v -2.228587 h -4.53837"
+         id="path49"
+         sodipodi:nodetypes="ccc"
+         inkscape:label="Ledare1" />
+      <use
+         x="0"
+         y="0"
+         xlink:href="#path49"
+         id="use65"
+         transform="matrix(1,0,0,-1,0,119.84922)" />
+      <circle
+         style="fill:none;stroke:#000000;stroke-width:0.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-dashoffset:0;paint-order:normal"
+         id="path9"
+         cx="126.75344"
+         cy="52.92461"
+         inkscape:label="Klämma"
+         r="0.71612638" />
+      <use
+         x="0"
+         y="0"
+         xlink:href="#path9"
+         id="use1"
+         transform="translate(2.7607155e-6,14.000001)" />
+    </g>
+  </g>
+</svg>

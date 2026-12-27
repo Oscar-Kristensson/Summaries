@@ -6,7 +6,6 @@ import * as anm from "../animatedFigures";
 import { hasBook } from "../db/struct";
 import * as page from "../page";
 import { HttpError } from "../db/router";
-import { Button } from "./Button";
 import { Sidebar } from "./Sidebar";
 import { SmartVar } from "../framework";
 
@@ -53,7 +52,7 @@ export function App(): HTMLElement {
         }
 
         const bookID = bookFromUrl();
-        if (bookID !== null && db.hasBook(bookID, manifest.value)) {
+        if (bookID !== null && db.hasBook(bookID, manifest.v)) {
             openBook(bookID);
         } else {
             openBook(manifest.v.books[0]?.name);
