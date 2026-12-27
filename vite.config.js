@@ -119,6 +119,17 @@ export default defineConfig({
                             cacheableResponse: { statuses: [0, 200] },
                         },
                     },
+                    // All assets
+                    {
+                        urlPattern: ({ url, sameOrigin }) =>
+                            sameOrigin && url.pathname.startsWith("/assets/"),
+                        handler: "CacheFirst",
+                        options: {
+                            cacheName: "assets-cache",
+                            expiration: { maxEntries: 100 },
+                            cacheableResponse: { statuses: [0, 200] },
+                        },
+                    },
                     {
                         urlPattern: ({ url, sameOrigin }) =>
                             sameOrigin && url.pathname.endsWith("/index.json"),
