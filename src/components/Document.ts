@@ -1,12 +1,22 @@
 import { h } from "../framework/component";
-import { Chunk } from "./Chunk";
+import { Chunk, type ChunkHandle } from "./Chunk";
 import * as data from "../data";
 import * as db from "../db";
 import { Cover } from "./Cover";
 import * as page from "../page";
 import * as i18n from "../i18n";
 import { SmartVar } from "../framework";
+import * as utils from "../utils";
 
+/**
+ * Manages the loading of the book, its chunks and rendering the HTML
+ *
+ * @param bookID - The book to load
+ * @param bookIndex - A SmartVar that is updated with the book index
+ * @param chunkStore - A chunks store that manages the loading of the chunks
+ * @param signal
+ * @returns
+ */
 export function Document(
     bookID: string,
     bookIndex: SmartVar<db.DBBookIndex | undefined>,
@@ -21,6 +31,41 @@ export function Document(
         once: true,
     });
 
+    const chunkHandles: ChunkHandle[] = [];
+
+    const currentChunkId: () => undefined | number = () => {
+        return utils.currentElement(documentElement, ".chunk")?.index;
+    };
+
+    const currentPosition: () => page.router.BookPosition | undefined = () => {
+        const chunkId = currentChunkId();
+
+        if (chunkId === undefined || bookIndex.v === undefined) {
+            return undefined;
+        }
+
+        const chunkHash: string = bookIndex.v.chunks[chunkId];
+
+        const blockElement = utils.currentElement(
+            documentElement,
+            ".chunk .chunk-content > *",
+        );
+        if (blockElement === undefined) {
+            return undefined;
+        }
+
+        return {
+            book: bookID,
+            chunk: chunkHash,
+            block: blockElement.index,
+        };
+    };
+
+    setInterval(() => {
+        const id = currentPosition();
+        console.log("Current chunk", id);
+    }, 2000);
+
     db.loadBookIndex(bookID)
         .then((index) => {
             if (signal.aborted) return; // user already switched away
@@ -29,18 +74,18 @@ export function Document(
             documentElement.setAttribute("lang", index.language);
             page.page.setTitle(index.course);
 
-            index.chunks.forEach((chunk) =>
-                documentElement.appendChild(
-                    Chunk(
-                        bookID,
-                        chunk,
-                        chunkStore,
-                        signal,
-                        documentElement,
-                        index.language,
-                    ),
-                ),
-            );
+            index.chunks.forEach((chunk) => {
+                const chunkHandle: ChunkHandle = Chunk(
+                    bookID,
+                    chunk,
+                    chunkStore,
+                    signal,
+                    documentElement,
+                    index.language,
+                );
+                documentElement.appendChild(chunkHandle.element);
+                chunkHandles.push(chunkHandle);
+            });
         })
         .catch((e) => {
             if (!signal.aborted)

@@ -7,6 +7,7 @@ import * as i18n from "../i18n";
 import { Plot } from "./Plot";
 import { Table } from "./Table";
 import { SmartVar } from "../framework";
+import * as utils from "../utils";
 
 // Adjust these imports/helpers as needed based on your project
 declare function renderFuncCall(block: any): HTMLElement;
@@ -75,30 +76,50 @@ export function renderInline(node: InlineNode): HTMLElement | string {
     }
 }
 
-export function renderBlock(block: BlockNode, lang: i18n.Locale): HTMLElement {
+export function renderBlock(
+    block: BlockNode,
+    lang: i18n.Locale,
+    id: SmartVar<number> | undefined = undefined,
+): HTMLElement {
+    let element: HTMLElement | undefined = undefined;
+
     switch (block.type) {
         case "heading":
-            return h(
-                `h${block.level + 1}`,
-                { id: block.id },
-                block.body.map(renderInline),
+            element = utils.attachData(
+                h(
+                    `h${block.level + 1}`,
+                    { id: block.id },
+                    block.body.map(renderInline),
+                ),
+                "chunkPos",
+                id,
             );
+            break;
         case "paragraph":
-            return h("p", {}, block.body.map(renderInline));
+            element = h("p", {}, block.body.map(renderInline));
+            break;
+
         case "block_math":
-            return BlockMath(block);
+            element = BlockMath(block);
+            break;
+
         case "code_block":
-            return h("pre", {}, [
+            element = h("pre", {}, [
                 h("code", { class: `lang-${block.language}` }, [block.content]),
             ]);
+            break;
+
         case "image":
-            return Image(block);
+            element = Image(block);
+            break;
         case "func_call":
-            return renderFuncCall(block);
+            element = renderFuncCall(block);
+            break;
         case "table":
-            return Table(block, lang);
+            element = Table(block, lang);
+            break;
         case "list":
-            return h(
+            element = h(
                 block.ordered ? "ol" : "ul",
                 {},
                 block.items.map((item) =>
@@ -109,37 +130,53 @@ export function renderBlock(block: BlockNode, lang: i18n.Locale): HTMLElement {
                     ),
                 ),
             );
+            break;
 
         case "theorem":
-            return Theorem(block, lang);
+            element = Theorem(block, lang);
+            break;
 
         case "definition":
         case "deep_dive":
         case "proof":
         case "example":
         case "summary":
-            return SimpleEnv(block, lang);
+            element = SimpleEnv(block, lang);
+            break;
 
         case "note":
-            return h(
+            element = h(
                 "p",
                 block.body.map((block) => renderBlock(block, lang)),
             );
+            break;
 
         case "plot":
-            return Plot(block);
+            element = Plot(block);
+            break;
 
         default: {
             const _exhaustive: never = block;
             return _exhaustive;
         }
     }
+
+    // Increment the number ID
+    let inChunkID: undefined | number = undefined;
+    if (id) {
+        id.v++;
+        inChunkID = id.v;
+        element.dataset.posChunk = inChunkID.toString();
+    }
+
+    return element;
 }
 
 export function renderChunk(chunk: DBChunk, lang: i18n.Locale): HTMLElement {
+    const id = new SmartVar<number>(0);
     return h(
         "div",
         { class: "chunk-content" },
-        chunk.blocks.map((block) => renderBlock(block, lang)),
+        chunk.blocks.map((block) => renderBlock(block, lang, id)),
     );
 }

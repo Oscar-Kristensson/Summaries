@@ -1,118 +1,146 @@
-import { h, mount } from '../framework/component';
-import * as data from '../data'
-import { renderChunk } from './Block';
-import { RandomPlaceholders } from './Placeholders';
-import * as i18n from "../i18n"
+import { h, mount } from "../framework/component";
+import * as data from "../data";
+import { renderChunk } from "./Block";
+import { RandomPlaceholders } from "./Placeholders";
+import * as i18n from "../i18n";
+import * as utils from "../utils";
 
 function ChunkError(): HTMLElement {
-    return h("div", { class: "chunk-content error"}, [
-        ...RandomPlaceholders(5)
-    ])
-
-
+    return h("div", { class: "chunk-content error" }, [
+        ...RandomPlaceholders(5),
+    ]);
 }
 
-
-
-
-
-
-
-
-
+export interface ChunkHandle {
+    element: HTMLElement;
+    /**
+     * Resolves once the content is mounted and has its natural height, even if off-screen.
+     * Rejects if loading fails or the signal aborts.
+     */
+    ensureLoaded(): Promise<void>;
+}
 
 export function Chunk(
     book: string,
     chunkId: string,
     store: data.ChunkStore,
     signal: AbortSignal,
-    scrollRoot: HTMLElement | null,   // the overflow-y: auto container
+    scrollRoot: HTMLElement | null, // the overflow-y: auto container
     lang: i18n.Locale,
-): HTMLElement {
-    const chunkContainer = h("div", { class: "chunk" }, []);
-    chunkContainer.style.minHeight = "1000px";
-    chunkContainer.classList.add("unloaded");
+): ChunkHandle {
+    const element = h("div", { class: "chunk" }, []);
+    element.style.minHeight = "1000px";
+    element.classList.add("unloaded");
 
     let savedHeight = 0;
     let unmountFunc: (() => void) | null = null;
 
-    // State lives at chunk scope, not inside the observer callback
-    let loading = false;
-    let visible = false;
-    let generation = 0; // bumped on every show/hide to invalidate stale requests
+    let pending: Promise<void> | null = null; // the in-flight load, shared by all callers
+    let loaded = false; // real content (not the error) is mounted
+    let generation = 0; // bumped to invalidate stale requests
+    let pins = 0; // ensureLoaded() calls in progress
 
     const clear = () => {
-        if (unmountFunc) {
-            unmountFunc();
-            unmountFunc = null;
+        unmountFunc?.();
+        unmountFunc = null;
+        loaded = false;
+    };
+
+    const assertCurrent = (myGen: number) => {
+        if (myGen !== generation) {
+            throw new DOMException("Chunk load cancelled", "AbortError");
         }
     };
 
-    const content_decides_height = (target: HTMLElement, myGen: number) => {
-        requestAnimationFrame(() => requestAnimationFrame(() => {
-            if (myGen !== generation) return;
-            target.style.minHeight = '';
-            target.classList.remove("unloaded");
-        }));
-    }
+    const nextFrame = () =>
+        new Promise((resolve) => requestAnimationFrame(resolve));
 
-    const show = (target: HTMLElement) => {
-        if (loading || unmountFunc) return; // already loading or mounted
-        loading = true;
-        const myGen = ++generation;
-
-        store.getChunk(book, chunkId)
-            .then(chunk => {
-                if (myGen !== generation || !visible) return; // went off-screen meanwhile
-                clear();
-                unmountFunc = mount(() => renderChunk(chunk, lang), target);
-                content_decides_height(target, myGen);
-
-            })
-            .catch(e => {
-                console.warn(e);
-                if (myGen !== generation || !visible) return;
-                /*const msg = err instanceof NetworkError
-                    ? "You appear to be offline. Reconnect to load this section."
-                    : "This section could not be loaded.";*/
-                clear(); // never stack error messages
-                unmountFunc = mount(() => ChunkError(), target);
-                content_decides_height(target, myGen);
-            })
-            .finally(() => {
-                if (myGen === generation) loading = false;
-            });
+    const contentDecidesHeight = async (myGen: number) => {
+        await nextFrame();
+        await nextFrame();
+        assertCurrent(myGen);
+        element.style.minHeight = "";
+        element.classList.remove("unloaded");
     };
 
-    const hide = (target: HTMLElement) => {
-        generation++;      // invalidate any in-flight request
-        loading = false;   // allow a fresh request next time
+    const fetchAndMount = async (myGen: number) => {
+        try {
+            const chunk = await store.getChunk(book, chunkId);
+            assertCurrent(myGen);
+            clear();
+            unmountFunc = mount(() => renderChunk(chunk, lang), element);
+            loaded = true;
+        } catch (e) {
+            assertCurrent(myGen);
+            console.warn(e);
+            clear(); // never stack error messages
+            unmountFunc = mount(() => ChunkError(), element);
+            await contentDecidesHeight(myGen);
+            throw e;
+        }
+        await contentDecidesHeight(myGen);
+    };
 
-        if (target.offsetHeight > 0) savedHeight = target.offsetHeight;
-        if (savedHeight > 0) target.style.minHeight = `${savedHeight}px`;
+    const load = (): Promise<void> => {
+        if (signal.aborted) return Promise.reject(signal.reason);
+        if (pending) return pending;
+        if (loaded) return Promise.resolve();
+
+        const request = fetchAndMount(++generation).finally(() => {
+            if (pending === request) pending = null;
+        });
+        pending = request;
+        return request;
+    };
+
+    const ensureLoaded = async () => {
+        pins++;
+        try {
+            await load();
+        } finally {
+            pins--;
+        }
+    };
+
+    const show = () => {
+        // An error view stays put until the chunk is hidden or ensureLoaded() retries
+        if (!unmountFunc) load().catch(() => {}); // already logged and shown
+    };
+
+    const hide = () => {
+        if (pins > 0) return; // someone is waiting for this chunk
+
+        generation++; // invalidate any in-flight request
+        pending = null; // allow a fresh request next time
+
+        if (element.offsetHeight > 0) savedHeight = element.offsetHeight;
+        if (savedHeight > 0) element.style.minHeight = `${savedHeight}px`;
 
         clear();
-        target.classList.add("unloaded");
+        element.classList.add("unloaded");
     };
 
-    const io = new IntersectionObserver((entries) => {
-        // Multiple entries can queue up for one target; only the latest matters
-        const entry = entries[entries.length - 1];
-        const target = entry.target as HTMLElement;
+    const io = new IntersectionObserver(
+        (entries) => {
+            // Multiple entries can queue up for one target; only the latest matters
+            if (entries[entries.length - 1].isIntersecting) show();
+            else hide();
+        },
+        { root: scrollRoot, rootMargin: "1000px" },
+    );
 
-        visible = entry.isIntersecting;
-        if (visible) show(target);
-        else hide(target);
-    }, { root: scrollRoot, rootMargin: '1000px' });
+    io.observe(element);
 
-    io.observe(chunkContainer);
+    signal.addEventListener(
+        "abort",
+        () => {
+            io.disconnect();
+            generation++;
+            pending = null;
+            clear();
+        },
+        { once: true },
+    );
 
-    signal.addEventListener('abort', () => {
-        io.disconnect();
-        generation++;     // invalidates any pending getChunk().then
-        visible = false;
-        clear();          // unmounts rendered content
-    }, { once: true });
-
-    return chunkContainer;
+    return { element, ensureLoaded };
 }

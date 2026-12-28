@@ -4,12 +4,11 @@ export function randint(min: number, max: number): number {
     return Math.floor(Math.random() * (maxFloored - minCeiled + 1)) + minCeiled;
 }
 
-
-export function max<T>(a:T , b: T): T {
+export function max<T>(a: T, b: T): T {
     if (a > b) return a;
     else return b;
 }
-export function min<T>(a:T , b: T): T {
+export function min<T>(a: T, b: T): T {
     if (a < b) return a;
     else return b;
 }
@@ -25,14 +24,38 @@ export function oneOf(value: any, allowedValues: any[]): boolean {
 }
 
 export function capitalizeFirstLetter(word: string): string {
-  return word.charAt(0).toUpperCase() + word.slice(1);
+    return word.charAt(0).toUpperCase() + word.slice(1);
 }
 
-
 export function compatibleVersions(found: string, supported: string): boolean {
-  const [fMaj, fMin] = found.split('.').map(Number);
-  const [sMaj, sMin] = supported.split('.').map(Number);
-  if (Number.isNaN(fMaj) || Number.isNaN(fMin)) return false;
-  if (fMaj !== sMaj) return false;
-  return sMaj === 0 ? fMin === sMin : fMin <= sMin; // 0.x: minor is breaking
+    const [fMaj, fMin] = found.split(".").map(Number);
+    const [sMaj, sMin] = supported.split(".").map(Number);
+    if (Number.isNaN(fMaj) || Number.isNaN(fMin)) return false;
+    if (fMaj !== sMaj) return false;
+    return sMaj === 0 ? fMin === sMin : fMin <= sMin; // 0.x: minor is breaking
+}
+
+export function attachData(
+    element: HTMLElement,
+    tag: string,
+    value: any,
+): HTMLElement {
+    element.dataset[tag] = value;
+    return element;
+}
+
+export function currentElement(
+    scroller: HTMLElement,
+    selector: string = "[data-pos]",
+): { el: HTMLElement; index: number } | undefined {
+    const top = scroller.getBoundingClientRect().top;
+    const matches = scroller.querySelectorAll<HTMLElement>(selector);
+
+    for (const [index, el] of matches.entries()) {
+        if (el.getBoundingClientRect().bottom > top) {
+            return { el, index };
+        }
+    }
+
+    return undefined;
 }
