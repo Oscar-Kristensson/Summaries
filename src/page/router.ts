@@ -1,11 +1,11 @@
-type Route =
+export type Route =
     | { page: "home" } // or other non-"book" page literals
-    | { page: "book"; book: string; anchor?: string };
+    | { page: "book"; book: BookPosition };
 
 export type BookPosition = {
     book: string;
-    chunk: string;
-    block: string; // An ID to an object
+    chunk?: string;
+    block?: string; // An ID to an object
 };
 
 export function locationFromURL(): Route {
@@ -28,7 +28,9 @@ export function locationFromURL(): Route {
 
     return {
         page,
-        book,
+        book: {
+            book: book,
+        },
         ...(anchor !== null ? { anchor } : {}),
     };
 }
@@ -52,9 +54,9 @@ export function setURL(route: Route, options: { replace?: boolean } = {}) {
             return;
         }
 
-        params.set("book", route.book);
-        if (route.anchor !== undefined) {
-            params.set("anchor", route.anchor);
+        params.set("book", route.book.book);
+        if (route.book.block !== undefined) {
+            params.set("block", route.book.block);
         }
     }
 

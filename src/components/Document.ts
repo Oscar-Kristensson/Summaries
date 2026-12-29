@@ -8,6 +8,17 @@ import * as i18n from "../i18n";
 import { SmartVar } from "../framework";
 import * as utils from "../utils";
 
+export interface DocumentHandle {
+    element: HTMLElement;
+    /**
+     * Resolves once the content is mounted and has its natural height, even if off-screen.
+     * Rejects if loading fails or the signal aborts.
+     */
+    ensureChunkIsLoaded(chunk: string): Promise<void>;
+}
+
+export class ChunkDoesNotExistError extends Error {}
+
 /**
  * Manages the loading of the book, its chunks and rendering the HTML
  *
@@ -22,7 +33,7 @@ export function Document(
     bookIndex: SmartVar<db.DBBookIndex | undefined>,
     chunkStore: data.ChunkStore,
     signal: AbortSignal,
-): HTMLElement {
+): DocumentHandle {
     const documentElement = h("div", { class: "document" }, []) as HTMLElement;
     const token = page.ld.startLoadingScreen(i18n.t("loading")(bookID));
 
@@ -61,10 +72,15 @@ export function Document(
         };
     };
 
-    setInterval(() => {
-        const id = currentPosition();
-        console.log("Current chunk", id);
-    }, 2000);
+    const ensureChunkIsLoaded = async (chunk: string) => {
+        if (bookIndex.v === undefined) {
+            throw new ChunkDoesNotExistError();
+        }
+        const chunkId = bookIndex.v.chunks.indexOf(chunk);
+
+        await chunkHandles[chunkId].ensureLoaded();
+        console.log("Ensured ", chunkId, " is loaded");
+    };
 
     db.loadBookIndex(bookID)
         .then((index) => {
@@ -93,5 +109,8 @@ export function Document(
         })
         .finally(() => page.ld.closeLoadingScreen(token)); // success or failure
 
-    return documentElement;
+    return {
+        element: documentElement,
+        ensureChunkIsLoaded: ensureChunkIsLoaded,
+    };
 }

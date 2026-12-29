@@ -1,5 +1,5 @@
 import { h } from "../framework/component";
-import { Document } from "./Document";
+import { Document, type DocumentHandle } from "./Document";
 import * as data from "../data";
 import * as db from "../db";
 import * as anm from "../animatedFigures";
@@ -23,6 +23,8 @@ export function App(): HTMLElement {
 
     let current: { id: string; ctrl: AbortController } | null = null;
 
+    let doc = new SmartVar<DocumentHandle | undefined>(undefined);
+
     function openBook(id: string) {
         if (current?.id === id) return;
 
@@ -32,7 +34,8 @@ export function App(): HTMLElement {
 
         const ctrl = new AbortController();
         current = { id, ctrl };
-        host.appendChild(Document(id, bookIndex, chunkStore, ctrl.signal));
+        doc.v = Document(id, bookIndex, chunkStore, ctrl.signal);
+        host.appendChild(doc.v.element);
 
         sidebar
             .querySelectorAll("button")
@@ -41,9 +44,34 @@ export function App(): HTMLElement {
             );
     }
 
-    function navigate(id: string) {
-        history.pushState({}, "", `?book=${encodeURIComponent(id)}`);
-        openBook(id);
+    async function navigate(route: page.router.Route) {
+        page.router.setURL(route);
+
+        if (route.page === "book") {
+            const bookPos = route.book;
+            openBook(bookPos.book);
+
+            if (route.book.chunk === undefined) {
+                console.warn(
+                    "Navigate was called to a unspecified chunk. Avoid since the link might point to an unloaded chunk.",
+                );
+            } else {
+                await doc.v?.ensureChunkIsLoaded(route.book.chunk);
+            }
+
+            if (route.book.block === undefined) {
+                doc.v?.element.scrollIntoView();
+            } else {
+                const element = document.getElementById(route.book.block);
+                element?.scrollIntoView({
+                    block: "center",
+                    behavior: "instant", // change to smooth if all chunks have a min-height (?) or
+                    // add an advanced solver that figures out whether any unloaded chunks are passed on the way
+                });
+            }
+        }
+
+        // history.pushState({}, "", `?book=${encodeURIComponent(id)}`);
     }
 
     // Back/forward buttons

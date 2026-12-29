@@ -1,6 +1,14 @@
-import { BASE_DB, SUPPORTED_MANIFEST_VERSION, isDBBookIndex, isDBManifest, type DBBookIndex, type DBChunk, type DBManifest } from "./struct";
+import {
+    BASE_DB,
+    SUPPORTED_MANIFEST_VERSION,
+    isDBBookIndex,
+    isDBManifest,
+    type DBBookIndex,
+    type DBChunk,
+    type DBManifest,
+} from "./struct";
 import { validateChunk } from "./ast";
-import * as utils from "../utils"
+import * as utils from "../utils";
 
 export class NetworkError extends Error {
     constructor(url: string, cause: unknown) {
@@ -29,17 +37,19 @@ export class ValidationError extends Error {
     }
 }
 
-
 export class ManifestVersionError extends Error {
-  constructor(public found: string, public supported: string) {
-    super(
-      `This site understands DB format ${supported}, but the database is ` +
-      `format ${found}. Rebuild the DB with \`docdb build\` or update the site.`
-    );
-  }
+    constructor(
+        public found: string,
+        public supported: string,
+    ) {
+        super(
+            `This site understands DB format ${supported}, but the database is ` +
+                `format ${found}. Rebuild the DB with \`docdb build\` or update the site.`,
+        );
+    }
 }
 
-const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /**
  *
@@ -76,14 +86,18 @@ export async function loadManifest(): Promise<DBManifest> {
     if (!isDBManifest(json)) throw new ValidationError("manifest");
 
     if (!utils.compatibleVersions(json.version, SUPPORTED_MANIFEST_VERSION)) {
-        throw new ManifestVersionError(json.version, SUPPORTED_MANIFEST_VERSION);
+        throw new ManifestVersionError(
+            json.version,
+            SUPPORTED_MANIFEST_VERSION,
+        );
     }
     return json;
 }
 
 export async function loadBookIndex(book: string): Promise<DBBookIndex> {
     const json = await fetchJson(`${BASE_DB}books/${book}/index.json`);
-    if (!isDBBookIndex(json)) throw new ValidationError(`book index for ${book}`);
+    if (!isDBBookIndex(json))
+        throw new ValidationError(`book index for ${book}`);
     return json;
 }
 
@@ -92,12 +106,15 @@ export async function loadChunk(book: string, hash: string): Promise<DBChunk> {
     const result = validateChunk(json);
     if (!result.ok) {
         console.log(result);
-        throw new ValidationError(`chunk ${hash} in book ${book}`, result.errors);
+        throw new ValidationError(
+            `chunk ${hash} in book ${book}`,
+            result.errors,
+        );
     }
     return result.data!;
 }
 
 export function currentLabel(): string | null {
     // /#/getting-started -> "getting-started"
-    return location.hash.replace(/^#\/?/, '') || null;
+    return location.hash.replace(/^#\/?/, "") || null;
 }

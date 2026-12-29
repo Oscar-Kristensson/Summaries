@@ -1,19 +1,27 @@
 import * as db from "../db";
 import { h, SmartVar } from "../framework";
 import "../styles/sidebar.css";
+import * as page from "../page";
 
 interface OutlineNode {
     entry: db.DBHeadingOutlineEntry;
     children: OutlineNode[];
+    chunk: string;
 }
 
 // Turns the flat, ordered list into a tree based on heading levels.
-function buildTree(entries: db.DBHeadingOutlineEntry[]): OutlineNode[] {
+function buildTree(index: db.DBBookIndex): OutlineNode[] {
+    const entries = index.outline;
+
     const roots: OutlineNode[] = [];
     const stack: OutlineNode[] = [];
 
     for (const entry of entries) {
-        const node: OutlineNode = { entry, children: [] };
+        const node: OutlineNode = {
+            entry,
+            children: [],
+            chunk: index.chunks[entry.chunk],
+        };
         while (
             stack.length > 0 &&
             stack[stack.length - 1].entry.level >= entry.level
@@ -30,25 +38,35 @@ function buildTree(entries: db.DBHeadingOutlineEntry[]): OutlineNode[] {
 
 function renderList(
     nodes: OutlineNode[],
-    navigate: (page: string) => void,
+    bookID: string,
+    navigate: (route: page.router.Route) => void,
 ): HTMLElement {
     return h(
         "ul",
         { class: "outline-list" },
-        nodes.map((n) => renderNode(n, navigate)),
+        nodes.map((n) => renderNode(n, bookID, navigate)),
     );
 }
 
 function renderNode(
     node: OutlineNode,
-    navigate: (page: string) => void,
+    bookID: string,
+    navigate: (route: page.router.Route) => void,
 ): HTMLElement {
     const link = h(
         "button",
         {
             type: "button",
             class: "outline-link",
-            onClick: () => navigate(node.entry.id),
+            onClick: () =>
+                navigate({
+                    page: "book",
+                    book: {
+                        book: bookID,
+                        block: node.entry.id,
+                        chunk: node.chunk,
+                    },
+                }),
         },
         [node.entry.title],
     );
@@ -60,7 +78,7 @@ function renderNode(
         ]);
     }
 
-    const childList = renderList(node.children, navigate);
+    const childList = renderList(node.children, bookID, navigate);
     const toggle = h(
         "button",
         {
@@ -84,7 +102,7 @@ function renderNode(
 
 export function Outline(
     bookIndex: SmartVar<db.DBBookIndex | undefined>,
-    navigate: (page: string) => void,
+    navigate: (route: page.router.Route) => void,
 ): HTMLElement {
     const container = h("div", { class: "outline" }, []);
 
@@ -94,7 +112,7 @@ export function Outline(
             return;
         }
         container.replaceChildren(
-            renderList(buildTree(index.outline), navigate),
+            renderList(buildTree(index), index.name, navigate),
         );
     });
 

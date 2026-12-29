@@ -23,6 +23,7 @@ export interface DBHeadingOutlineEntry {
     title: string;
     id: string;
     block: number;
+    chunk: number;
 }
 
 export interface DBBookIndex {

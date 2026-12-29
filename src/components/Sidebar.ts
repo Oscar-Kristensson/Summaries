@@ -4,11 +4,12 @@ import "../styles/image.css";
 import "../styles/table.css";
 import { Button } from "./Button";
 import { Outline } from "./Outline";
+import * as page from "../page";
 
 export function Sidebar(
     manifest: SmartVar<db.DBManifest | undefined>,
     bookIndex: SmartVar<db.DBBookIndex | undefined>,
-    navigate: (page: string) => void,
+    navigate: (route: page.router.Route) => void,
 ): HTMLElement {
     const bookButtonsContainer = h("div", { class: "book-buttons" }, []);
 
@@ -20,7 +21,12 @@ export function Sidebar(
                 `assets/icons/books/${b.name.toLowerCase()}.svg`,
             );
             btn.addEventListener("click", () => {
-                navigate(b.name);
+                navigate({
+                    page: "book",
+                    book: {
+                        book: b.name,
+                    },
+                });
             });
             return btn;
         });
