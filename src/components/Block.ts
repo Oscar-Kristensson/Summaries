@@ -85,41 +85,35 @@ export function renderBlock(
 
     switch (block.type) {
         case "heading":
-            element = utils.attachData(
-                h(
-                    `h${block.level + 1}`,
-                    { id: block.id },
-                    block.body.map(renderInline),
-                ),
-                "chunkPos",
-                id,
+            element = h(
+                `h${block.level + 1}`,
+                { id: block.id },
+                block.body.map(renderInline),
             );
             break;
         case "paragraph":
             element = h("p", {}, block.body.map(renderInline));
-            break;
+            addHashID(element);
+            return element;
 
         case "block_math":
-            element = BlockMath(block);
-            break;
+            return BlockMath(block);
 
         case "code_block":
-            element = h("pre", {}, [
+            return h("pre", {}, [
                 h("code", { class: `lang-${block.language}` }, [block.content]),
             ]);
-            break;
 
         case "image":
-            element = Image(block);
-            break;
+            return Image(block);
+
         case "func_call":
-            element = renderFuncCall(block);
-            break;
+            return renderFuncCall(block);
+
         case "table":
-            element = Table(block, lang);
-            break;
+            return Table(block, lang);
         case "list":
-            element = h(
+            return h(
                 block.ordered ? "ol" : "ul",
                 {},
                 block.items.map((item) =>
@@ -130,45 +124,31 @@ export function renderBlock(
                     ),
                 ),
             );
-            break;
 
         case "theorem":
-            element = Theorem(block, lang);
-            break;
+            return Theorem(block, lang);
 
         case "definition":
         case "deep_dive":
         case "proof":
         case "example":
         case "summary":
-            element = SimpleEnv(block, lang);
-            break;
+            return SimpleEnv(block, lang);
 
         case "note":
-            element = h(
+            return h(
                 "p",
                 block.body.map((block) => renderBlock(block, lang)),
             );
-            break;
 
         case "plot":
-            element = Plot(block);
-            break;
+            return Plot(block);
 
         default: {
             const _exhaustive: never = block;
             return _exhaustive;
         }
     }
-
-    // Increment the number ID
-    let inChunkID: undefined | number = undefined;
-    if (id) {
-        id.v++;
-        inChunkID = id.v;
-        element.dataset.posChunk = inChunkID.toString();
-    }
-
     return element;
 }
 
@@ -179,4 +159,17 @@ export function renderChunk(chunk: DBChunk, lang: i18n.Locale): HTMLElement {
         { class: "chunk-content" },
         chunk.blocks.map((block) => renderBlock(block, lang, id)),
     );
+}
+
+function addHashID(element: HTMLElement) {
+    // Skip ID if it already has one
+    if (element.id) {
+        return;
+    }
+
+    requestIdleCallback(async () => {
+        const stringData = element.innerText;
+        const hex = await utils.sha256Hex(stringData);
+        element.id = hex;
+    });
 }

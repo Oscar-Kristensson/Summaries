@@ -48,7 +48,7 @@ export function Document(
 
         const blockElement = utils.currentElement(
             documentElement,
-            ".chunk .chunk-content > *",
+            ".chunk .chunk-content > [id]",
         );
         if (blockElement === undefined) {
             return undefined;
@@ -57,7 +57,7 @@ export function Document(
         return {
             book: bookID,
             chunk: chunkHash,
-            block: blockElement.index,
+            block: blockElement.el.id,
         };
     };
 

@@ -5,7 +5,7 @@ type Route =
 export type BookPosition = {
     book: string;
     chunk: string;
-    block: number;
+    block: string; // An ID to an object
 };
 
 export function locationFromURL(): Route {
