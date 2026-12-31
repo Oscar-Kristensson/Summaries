@@ -59,6 +59,14 @@ jobs:
           # The asset cache is only for local rebuilds
           rm -f "$GITHUB_WORKSPACE/web/public/db/assets/.cache.json"
 
+      - name: Check compiled files
+        run: |
+          echo "All manifest.json files found:"
+          find "$GITHUB_WORKSPACE" -name manifest.json -not -path '*/node_modules/*'
+          test -f web/dist/db/manifest.json
+          echo tree -L 2
+
+
       - uses: actions/setup-node@v7
         with:
           node-version: lts/*
