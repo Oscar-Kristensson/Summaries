@@ -17,8 +17,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  COMPILER_REPO: ${{ github.Oscar-Kristensson }}/DocDB # change to your repo name
-  CONTENT_REPO: ${{ github.Oscar-Kristensson }}/Sammanfattningar # change to your repo name
+  COMPILER_REPO: Oscar-Kristensson/DocDB # change to your repo name
+  CONTENT_REPO: Oscar-Kristensson/Sammanfattningar # change to your repo name
 
 jobs:
   build:
