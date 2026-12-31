@@ -6,7 +6,6 @@ import { Image } from "./Image";
 import * as i18n from "../i18n";
 import { Plot } from "./Plot";
 import { Table } from "./Table";
-import { SmartVar } from "../framework";
 import * as utils from "../utils";
 
 // Adjust these imports/helpers as needed based on your project
@@ -76,11 +75,7 @@ export function renderInline(node: InlineNode): HTMLElement | string {
     }
 }
 
-export function renderBlock(
-    block: BlockNode,
-    lang: i18n.Locale,
-    id: SmartVar<number> | undefined = undefined,
-): HTMLElement {
+export function renderBlock(block: BlockNode, lang: i18n.Locale): HTMLElement {
     let element: HTMLElement | undefined = undefined;
 
     switch (block.type) {
@@ -153,11 +148,10 @@ export function renderBlock(
 }
 
 export function renderChunk(chunk: DBChunk, lang: i18n.Locale): HTMLElement {
-    const id = new SmartVar<number>(0);
     return h(
         "div",
         { class: "chunk-content" },
-        chunk.blocks.map((block) => renderBlock(block, lang, id)),
+        chunk.blocks.map((block) => renderBlock(block, lang)),
     );
 }
 

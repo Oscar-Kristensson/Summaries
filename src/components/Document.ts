@@ -33,6 +33,7 @@ export function Document(
     bookIndex: SmartVar<db.DBBookIndex | undefined>,
     chunkStore: data.ChunkStore,
     signal: AbortSignal,
+    currentHeading: SmartVar<page.router.BookPosition | undefined>,
 ): DocumentHandle {
     const documentElement = h("div", { class: "document" }, []) as HTMLElement;
     const token = page.ld.startLoadingScreen(i18n.t("loading")(bookID));
@@ -47,6 +48,47 @@ export function Document(
     const currentChunkId: () => undefined | number = () => {
         return utils.currentElement(documentElement, ".chunk")?.index;
     };
+
+    const updateCurrentHeading = () => {
+        const headingElement = utils.currentElement(
+            documentElement,
+            ".chunk .chunk-content :is(h1, h2, h3, h4, h5)",
+        );
+
+        const chunkId: number | undefined = currentChunkId();
+        if (chunkId === undefined) {
+            console.error(
+                "Failed to update current heading. The chunk did not have an ID, which is required for the currentHeading",
+            );
+            return;
+        }
+
+        const chunkHash: string | undefined = bookIndex.v?.chunks[chunkId];
+
+        if (chunkHash === undefined) {
+            console.error(
+                "Failed to update current heading. Could not get the chunk hash from the ID",
+            );
+            return;
+        }
+
+        currentHeading.v = {
+            book: bookID,
+            chunk: chunkHash,
+            block: headingElement?.el.id,
+        };
+        console.log(
+            headingElement?.el.innerText,
+            headingElement?.el.id,
+            currentHeading.v,
+        );
+    };
+
+    // Note: Consider updating to a IO observer
+    documentElement.addEventListener(
+        "scroll",
+        utils.debounce(updateCurrentHeading, 200),
+    );
 
     const currentPosition: () => page.router.BookPosition | undefined = () => {
         const chunkId = currentChunkId();
@@ -71,6 +113,8 @@ export function Document(
             block: blockElement.el.id,
         };
     };
+
+    setInterval(() => currentPosition(), 1000000);
 
     const ensureChunkIsLoaded = async (chunk: string) => {
         if (bookIndex.v === undefined) {

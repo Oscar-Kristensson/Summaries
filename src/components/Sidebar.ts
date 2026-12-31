@@ -10,8 +10,10 @@ export function Sidebar(
     manifest: SmartVar<db.DBManifest | undefined>,
     bookIndex: SmartVar<db.DBBookIndex | undefined>,
     navigate: (route: page.router.Route) => void,
+    currentHeading: SmartVar<page.router.BookPosition | undefined>,
 ): HTMLElement {
     const bookButtonsContainer = h("div", { class: "book-buttons" }, []);
+    let currentButtonElement: HTMLButtonElement | undefined = undefined;
 
     manifest.subscribe((m) => {
         if (m === undefined) return;
@@ -34,12 +36,21 @@ export function Sidebar(
         bookButtonsContainer.replaceChildren(...buttons);
     });
 
-    bookIndex.subscribe((i) => {
-        console.log(i);
+    const outline = Outline(bookIndex, navigate);
+
+    currentHeading.subscribe((heading) => {
+        currentButtonElement?.classList.remove("current");
+        currentButtonElement =
+            outline.querySelector<HTMLButtonElement>(
+                `#out-btn-${heading?.block}`,
+            ) ?? undefined;
+
+        currentButtonElement?.classList.add("current");
+        currentButtonElement?.scrollIntoView({
+            block: "center",
+            behavior: "smooth",
+        });
     });
 
-    return h("div", { class: "sidebar" }, [
-        bookButtonsContainer,
-        Outline(bookIndex, navigate),
-    ]);
+    return h("div", { class: "sidebar" }, [bookButtonsContainer, outline]);
 }

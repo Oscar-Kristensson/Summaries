@@ -18,7 +18,11 @@ export function App(): HTMLElement {
 
     const bookIndex = new SmartVar<db.DBBookIndex | undefined>(undefined);
 
-    const sidebar = Sidebar(manifest, bookIndex, navigate);
+    const currentHeading = new SmartVar<page.router.BookPosition | undefined>(
+        undefined,
+    );
+
+    const sidebar = Sidebar(manifest, bookIndex, navigate, currentHeading);
     const host = h("div", { class: "book-host" }, []) as HTMLElement;
 
     let current: { id: string; ctrl: AbortController } | null = null;
@@ -34,7 +38,13 @@ export function App(): HTMLElement {
 
         const ctrl = new AbortController();
         current = { id, ctrl };
-        doc.v = Document(id, bookIndex, chunkStore, ctrl.signal);
+        doc.v = Document(
+            id,
+            bookIndex,
+            chunkStore,
+            ctrl.signal,
+            currentHeading,
+        );
         host.appendChild(doc.v.element);
 
         sidebar

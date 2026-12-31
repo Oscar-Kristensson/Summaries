@@ -133,9 +133,9 @@ export default defineConfig({
                     {
                         urlPattern: ({ url, sameOrigin }) =>
                             sameOrigin && url.pathname.endsWith("/index.json"),
-                        handler: "NetworkFirst",
+                        handler: "StaleWhileRevalidate",
                         options: {
-                            cacheName: "manifest-cache",
+                            cacheName: "index-cache",
                             plugins: [
                                 {
                                     // Ensure non-200 responses are not cached

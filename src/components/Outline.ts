@@ -58,6 +58,7 @@ function renderNode(
         {
             type: "button",
             class: "outline-link",
+            id: `out-btn-${node.entry.id}`,
             onClick: () =>
                 navigate({
                     page: "book",

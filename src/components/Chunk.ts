@@ -3,7 +3,6 @@ import * as data from "../data";
 import { renderChunk } from "./Block";
 import { RandomPlaceholders } from "./Placeholders";
 import * as i18n from "../i18n";
-import * as utils from "../utils";
 
 function ChunkError(): HTMLElement {
     return h("div", { class: "chunk-content error" }, [

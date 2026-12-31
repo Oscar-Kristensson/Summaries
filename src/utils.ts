@@ -66,3 +66,49 @@ export async function sha256Hex(input: string) {
     const hashArray = Array.from(new Uint8Array(hashBuffer));
     return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
 }
+
+export function throttle<T extends (...args: unknown[]) => void>(
+    fn: T,
+    waitMs: number,
+) {
+    let lastCall = 0;
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
+
+    return (...args: Parameters<T>) => {
+        const now = Date.now();
+        const remaining = waitMs - (now - lastCall);
+
+        if (remaining <= 0) {
+            if (timeoutId) {
+                clearTimeout(timeoutId);
+                timeoutId = undefined;
+            }
+            lastCall = now;
+            fn(...args);
+        } else if (!timeoutId) {
+            timeoutId = setTimeout(() => {
+                lastCall = Date.now();
+                timeoutId = undefined;
+                fn(...args);
+            }, remaining);
+        }
+    };
+}
+
+export function debounce<T extends (...args: unknown[]) => void>(
+    fn: T,
+    waitMs: number,
+) {
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
+
+    return (...args: Parameters<T>) => {
+        if (timeoutId !== undefined) {
+            clearTimeout(timeoutId);
+        }
+
+        timeoutId = setTimeout(() => {
+            timeoutId = undefined;
+            fn(...args);
+        }, waitMs);
+    };
+}
