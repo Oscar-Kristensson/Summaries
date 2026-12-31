@@ -55,7 +55,7 @@ jobs:
           jq --arg out "$GITHUB_WORKSPACE/web/public/db" '.output_path = $out' \
             project.config.json > config.tmp
           mv config.tmp project.config.json
-          "$GITHUB_WORKSPACE/bin/docdb" build ./
+          "$GITHUB_WORKSPACE/bin/docdb" build ./ -o "$GITHUB_WORKSPACE/web/public/db"
           # The asset cache is only for local rebuilds
           rm -f "$GITHUB_WORKSPACE/web/public/db/assets/.cache.json"
 
