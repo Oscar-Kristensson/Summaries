@@ -46,3 +46,49 @@
     height: 100vh;
 
 }
+
+
+
+.sidebar > * { min-width: 0; }
+/*.sidebar > :last-child { min-height: 0; height: 100%; overflow-y: auto; }*/
+
+.sidebar-toggle, .sidebar-backdrop { display: none; }
+
+@media (max-width: 768px) {
+    .app .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: min(300px, 85vw);
+        height: auto;
+        background: Canvas; /* swap for your app's background variable */
+        z-index: 10;
+        transform: translateX(-100%);
+        visibility: hidden;
+        transition: transform 0.25s, visibility 0.25s;
+    }
+
+    .app .sidebar.open {
+        transform: none;
+        visibility: visible;
+    }
+
+    .sidebar-toggle {
+        display: block;
+        position: fixed;
+        top: 0.5rem;
+        left: 0.5rem;
+        width: 44px;
+        height: 44px;
+        z-index: 8;
+    }
+
+    .sidebar.open ~ .sidebar-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgb(0 0 0 / 0.4);
+        z-index: 9;
+    }
+}

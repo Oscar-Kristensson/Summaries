@@ -198,7 +198,9 @@ h5 {
 
 
 /* Responsive view for mobile screens */
-@media (max-width: 840px) {
+
+
+@media (max-width: 768px) {
     body {
       margin: 0;
       border-radius: 0;
@@ -208,6 +210,9 @@ h5 {
 
     .app {
         display: flex;
+        height: 100dvh; /* accounts for the mobile browser's address bar */
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "document";
     }
 
 
@@ -215,6 +220,9 @@ h5 {
         display: none;
     }
 
+    .document {
+        padding-top: 3.5rem; /* room for the menu button */
+    }
 }
 
 

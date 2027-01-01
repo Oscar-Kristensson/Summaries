@@ -13,7 +13,48 @@ export function Sidebar(
     currentHeading: SmartVar<page.router.BookPosition | undefined>,
 ): HTMLElement {
     const bookButtonsContainer = h("div", { class: "book-buttons" }, []);
+
+    // Close the drawer whenever the user picks a book or heading
+    const go = (route: page.router.Route) => {
+        setOpen(false);
+        navigate(route);
+    };
+
+    const toggle = h(
+        "button",
+        {
+            class: "sidebar-toggle",
+            type: "button",
+            "aria-label": "Open menu",
+            "aria-controls": "sidebar",
+            "aria-expanded": "false",
+            onClick: () => setOpen(true),
+        },
+        ["☰"],
+    );
+
+    const backdrop = h("div", {
+        class: "sidebar-backdrop",
+        onClick: () => setOpen(false),
+    });
+
+    const outline = Outline(bookIndex, go);
+    const sidebar = h("div", { class: "sidebar" }, [
+        bookButtonsContainer,
+        outline,
+    ]);
+
     let currentButtonElement: HTMLButtonElement | undefined = undefined;
+
+    const setOpen = (open: boolean) => {
+        sidebar.classList.toggle("open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+        if (open) currentButtonElement?.scrollIntoView({ block: "center" });
+    };
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") setOpen(false);
+    });
 
     manifest.subscribe((m) => {
         if (m === undefined) return;
@@ -23,7 +64,7 @@ export function Sidebar(
                 `assets/icons/books/${b.name.toLowerCase()}.svg`,
             );
             btn.addEventListener("click", () => {
-                navigate({
+                go({
                     page: "book",
                     book: {
                         book: b.name,
@@ -35,8 +76,6 @@ export function Sidebar(
 
         bookButtonsContainer.replaceChildren(...buttons);
     });
-
-    const outline = Outline(bookIndex, navigate);
 
     currentHeading.subscribe((heading) => {
         currentButtonElement?.classList.remove("current");
@@ -52,5 +91,9 @@ export function Sidebar(
         });
     });
 
-    return h("div", { class: "sidebar" }, [bookButtonsContainer, outline]);
+    return h("div", { style: "display: contents" }, [
+        toggle,
+        sidebar,
+        backdrop,
+    ]);
 }
