@@ -5,7 +5,7 @@ import { VitePWA } from "vite-plugin-pwa";
 // repo), Vite needs to know the site lives in a subfolder. Set this to
 // your repo name. If you deploy to a user/org page (repo named
 // <user>.github.io) or a custom domain, set it to '/'.
-const BASE_PATH = "/"; // <-- change to '/<your-repo-name>/'
+const BASE_PATH = "/Summaries/"; // <-- change to '/<your-repo-name>/'
 
 import fs from "node:fs";
 import path from "node:path";
