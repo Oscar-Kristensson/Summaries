@@ -63,7 +63,7 @@ jobs:
         run: |
           echo "All manifest.json files found:"
           find "$GITHUB_WORKSPACE" -name manifest.json -not -path '*/node_modules/*'
-          test -f web/dist/db/manifest.json
+          test -f web/public/db/manifest.json
           echo tree -L 2
 
       - name: Print folder structure
